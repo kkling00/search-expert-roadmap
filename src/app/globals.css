@@ -119,7 +119,7 @@
   .stops { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); height: 100%; }
   .stop { position: relative; grid-row: 1; padding-top: calc(var(--y) + var(--stop) + .5rem); text-align: center; line-height: 1.3; }
   .stop a { position: relative; z-index: 2; display: block; margin-top: calc(-1 * var(--stop) - 1rem); padding: calc(var(--stop) + 1rem) .25rem .375rem; border-radius: 10px; font-size: .9375rem; }
-  .stop a::before { content: ""; position: absolute; left: 50%; top: .5rem; width: var(--stop); height: var(--stop); margin-left: calc(var(--stop) / -2); border-radius: 50%; border: 5px solid var(--route); background: var(--color-page); transition: background-color .3s, transform .18s var(--ease-out); }
+  .stop a::before { content: ""; position: absolute; left: 50%; top: .5rem; width: var(--stop); height: var(--stop); margin-left: calc(var(--stop) / -2); border-radius: 50%; border: 5px solid var(--route); background: var(--color-page); transition: transform .18s var(--ease-out); }
   .stop.review a::before { border-color: var(--color-ink); box-shadow: 0 0 0 4px var(--color-page); }
   .stop.going a::before { background: linear-gradient(90deg, var(--route) 50%, var(--color-page) 50%); }
   .stop.done a::before { background: var(--route); }
@@ -127,7 +127,7 @@
   .stop .tick { position: absolute; left: 50%; top: calc(.5rem + var(--stop) / 2 - 8px); margin-left: -8px; z-index: 1; color: var(--color-on-route); } .stop.done.review .tick { color: var(--color-page); }
   .stop a:hover .name { text-decoration: underline; text-underline-offset: .2em; } .stop a:active::before { transform: scale(.9); transition-duration: .1s; }
   .stop small { display: block; font-size: .8125rem; color: var(--color-mute); font-variant-numeric: tabular-nums; }
-  .rail, .turn { position: absolute; z-index: 0; transition: opacity .3s; opacity: .32; } .on > .rail, .on > .turn { opacity: 1; }
+  .rail, .turn { position: absolute; z-index: 0; opacity: .32; } .on > .rail, .on > .turn { opacity: 1; }
   .rail { top: calc(var(--y) + var(--stop) / 2 - var(--track) / 2); right: 50%; width: 100%; height: var(--track); background: var(--route); }
   .week.back .rail { right: auto; left: 50%; }
   .turn { top: calc(var(--y) + var(--stop) / 2 - var(--track) / 2 - var(--row)); left: 50%; width: 50%; height: calc(var(--row) + var(--track)); border: var(--track) solid var(--route); border-left: 0; border-radius: 0 3rem 3rem 0; }
@@ -158,6 +158,6 @@
 @media (prefers-reduced-transparency: reduce) { .bar { background: var(--color-side); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (prefers-contrast: more) { :root { --color-hair: var(--color-field); --color-mute: var(--color-second); } .bar { background: var(--color-side); border-top: 1px solid var(--color-ink); } }
 @media (prefers-reduced-motion: reduce) {
-  .btn, .stop a::before { transition: background-color .15s, opacity .15s; } .btn:active, .stop a:active::before { transform: none; opacity: .8; }
+  .btn { transition: background-color .15s, opacity .15s; } .stop a::before { transition: opacity .15s; } .btn:active, .stop a:active::before { transform: none; opacity: .8; }
   @keyframes appear { from { opacity: 0; } }
 }
