@@ -72,6 +72,8 @@ export const SOURCES: Record<string, Source> = {
   acp: ["Agentic Commerce Protocol", "OpenAI and Stripe", "https://www.agenticcommerce.dev/", "2026", 1, 1],
   antbots: ["How site owners can block Anthropic's crawlers", "Anthropic", "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler", "2026", 1, 1],
   pplxbots: ["Perplexity crawlers", "Perplexity", "https://docs.perplexity.ai/docs/resources/perplexity-crawlers", "2026", 1, 1],
+  bingshare: ["New AI visibility insights in Bing Webmaster Tools", "Microsoft Bing", "https://blogs.bing.com/search/June-2026/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare", "2026-06-16", 1, 1],
+  datastudio: ["Looker Studio is Data Studio", "Google Cloud", "https://cloud.google.com/blog/products/data-analytics/looker-studio-is-data-studio", "2026-04-10", 1, 1],
   bingai: ["AI Performance in Bing Webmaster Tools", "Microsoft Bing", "https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview", "2026-02", 1, 1],
   bingguide: ["Optimizing your content for inclusion in AI search answers", "Microsoft Advertising", "https://about.ads.microsoft.com/en/blog/post/october-2025/optimizing-your-content-for-inclusion-in-ai-search-answers", "2025-10", 1, 1],
   bingwm: ["Bing webmaster guidelines", "Microsoft Bing", "https://www.bing.com/webmasters/help/webmasters-guidelines-30fba23a", "2026", 1, 0],
@@ -106,7 +108,7 @@ export const SOURCES: Record<string, Source> = {
 
   vodafone: ["Vodafone: 31% better LCP, 8% more sales", "web.dev (Google)", "https://web.dev/case-studies/vodafone", "2021", 2, 1],
   redbus: ["How redBus improved INP and sales", "web.dev (Google)", "https://web.dev/case-studies/redbus-inp", "2023", 2, 1],
-  rakuten: ["Rakuten Recipe structured data case study", "Google", "https://developers.google.com/search/case-studies/rakuten-case-study", "around 2017", 2, 1],
+  rakuten: ["Rakuten Recipe structured data case study", "Google", "https://developers.google.com/search/case-studies/rakuten-case-study", "2018-05-08", 2, 1],
   zapier: ["Zapier SEO case study", "Ahrefs", "https://ahrefs.com/blog/zapier-seo-case-study", "2022", 2, 1],
   tally: ["How Tally grew through ChatGPT", "Foundation", "https://foundationinc.co/lab/tally-geo/", "2025", 3, 1],
   hubspot: ["HubSpot lost 80% of its blog traffic while revenue grew", "Search Engine Journal", "https://www.searchenginejournal.com/hubspot-lost-80-of-its-traffic-cmo-kipp-bodnar-explained-why-revenue-kept-growing/594004/", "2026", 3, 1],

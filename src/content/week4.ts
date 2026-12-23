@@ -22,7 +22,7 @@ export const week4: Lesson[] = [
 List the results with their URLs. Don't open any page.</code></pre>
 <p>If your page appears, it is probably in the index. Run it twice, because each run can search differently. This is a useful hint, not proof [[ahcited]].</p>
 <h2>Business Hub and ads</h2>
-<p>Since November 2026 a business can claim its profile in ChatGPT, correct its details, and see mentions and website clicks [[oaibiz]]. OpenAI also sells ads, and says they are kept separate from answers [[oaiads]]. Paying doesn't buy a citation.</p>`,
+<p>Since November 2026 eligible businesses can claim a profile in ChatGPT. It is in beta. They can correct their details and see mentions and website clicks. Online service businesses outside the US were added on 19 November [[oaibiz]]. Check that a client is eligible before you promise it. OpenAI also sells ads, and says they are kept separate from answers [[oaiads]]. Paying doesn't buy a citation.</p>`,
   right: ["Being the official source", `The word "official" appeared in 13.1% of ChatGPT's English searches in September 2026, and "price" in 8.9%. About three quarters of its most common single-site searches went to a brand's own website [[ahfanout]]. A clear pricing page is a direct answer to how it searches.`],
   wrong: ["\"ChatGPT just uses Bing\"", `This was a common claim, and many agencies still repeat it. OpenAI's help page mentions several providers [[oaisearch]], and there is now evidence of its own index and of Google scraping [[peec]] [[resoneo]]. Say "it uses its own index and other providers, and the mix changes".`],
   tasks: ["Run the index check for three of your pages.", "Read about claiming a business in ChatGPT. Decide whether your business should do it. Creating the account and proving identity are steps only you can do.", "Ask ChatGPT five questions about your business by name. Mark each answer right, wrong or missing.", "Check six more sites for your day 15 study. It takes about 15 minutes."],
@@ -44,7 +44,7 @@ List the results with their URLs. Don't open any page.</code></pre>
 <tbody>
 <tr><td>Google AI Overviews and AI Mode</td><td>Run on core Search ranking, use query fan-out, need an indexed page that can show a snippet, on a site that hasn't opted out in Search Console [[gaiguide]]</td><td>Search Console: indexing, and the Generative AI report</td></tr>
 <tr><td>Gemini app</td><td>Separate from Search. Google-Extended controls grounding there [[gcontrols]]</td><td>Is Google-Extended allowed?</td></tr>
-<tr><td>Bing and Copilot</td><td>Bing Webmaster Tools reports citations, cited pages and a sample of grounding queries [[bingai]]</td><td>Verify the site in Bing Webmaster Tools. It is free.</td></tr>
+<tr><td>Bing and Copilot</td><td>Bing Webmaster Tools reports citations, cited pages and a sample of grounding queries [[bingai]]. Since June 2026 it also previews your share of citations for a query [[bingshare]]</td><td>Verify the site in Bing Webmaster Tools. It is free.</td></tr>
 <tr><td>Perplexity</td><td>PerplexityBot builds its search results and isn't used for training [[pplxbots]]. How it ranks isn't published.</td><td>Is PerplexityBot allowed?</td></tr>
 <tr><td>Claude</td><td>Claude-SearchBot and Claude-User affect visibility [[antbots]]. How it ranks isn't published.</td><td>Are both allowed?</td></tr>
 </tbody></table></div>
@@ -57,7 +57,7 @@ List the results with their URLs. Don't open any page.</code></pre>
 <p>Yes, but it isn't the whole story. Ahrefs found that 37.9% of pages cited in AI Overviews also ranked in the top 10 for the same query, down from about 76% in July 2025 [[ahtop10]]. About 31% ranked between 11 and 100, and 31% were outside the top 100. Ahrefs thinks fan-out searches explain much of this, but hasn't proved it. You may rank for one of those smaller searches without ranking for the main one.</p>
 {{overlap}}
 <h2>Bing is worth ten minutes</h2>
-<p>Bing's report shows a sample of the phrases its AI used to find your pages. Google's AI report shows clicks and impressions [[gaiperf]], and its Insights report groups the searches that led people to your site in AI answers [[gaiguide]]. For a small site, Bing's view is a free look at how machines phrase things.</p>`,
+<p>Bing's report shows a sample of the phrases its AI used to find your pages. Google's AI report shows clicks and impressions [[gaiperf]], and its Insights report groups the searches where your site appeared in AI answers [[gaiguide]]. For a small site, Bing's view is a free look at how machines phrase things.</p>`,
   right: ["Different checks for different engines", `"You are indexed in Google and eligible for AI Mode. PerplexityBot is blocked by your firewall. Claude-SearchBot is allowed." That is three facts, each checked, each with its own fix.`],
   wrong: ["Assuming one engine speaks for all", `In July 2024 Reddit changed its robots.txt and Bing stopped crawling it, which Microsoft confirmed. Google, which had signed a data deal with Reddit, still showed its results. Reddit said the block and the deal were unrelated [[redditbing]]. Someone who checked only Google would have missed that Reddit was fading from other engines. Check each engine on its own.`],
   tasks: ["Verify a site in Bing Webmaster Tools and open AI Performance. A new site may show no data.", "Ask the same buying question in Google AI Mode, Copilot, Perplexity and Claude. Make a table of brands named and sites cited.", "Mark which cited sites appear in more than one engine. Those are your outreach targets.", "Check six more sites for your day 15 study. It takes about 15 minutes."],
@@ -80,7 +80,7 @@ List the results with their URLs. Don't open any page.</code></pre>
 <li><b>Distance:</b> how far away is the searcher? You can't change this one.</li>
 <li><b>Prominence:</b> how well known is the business? Google says more reviews and positive ratings can help [[glocal]].</li>
 </ul>
-<p>Whitespark surveyed 47 local specialists for 2026. They rated reviews and behaviour, such as people viewing photos and asking for directions, as growing in importance [[whitespark]]. That is expert opinion, not Google data.</p>
+<p>Whitespark surveyed 47 local specialists for 2026. They rated reviews and behaviour, such as people visiting the shop and looking through its photos, as growing in importance [[whitespark]]. That is expert opinion, not Google data.</p>
 <h2>A short local routine</h2>
 <ol>
 <li>Claim the Google Business Profile. Use the name that is on the shop sign, with no added keywords [[ggbp]].</li>
@@ -165,7 +165,7 @@ List the results with their URLs. Don't open any page.</code></pre>
 <h2>YouTube also feeds AI answers</h2>
 <p>Among pages cited in AI Overviews that ranked outside the top 100, 18.2% were YouTube links [[ahtop10]]. Brand mentions on YouTube also correlated with AI visibility, at 0.64 [[ahmention]]. For a small company, one clear screen recording that answers a buyer question is a cheap experiment.</p>
 <h2>TikTok and Reddit</h2>
-<p>People search in both. TikTok's help page on search couldn't be opened when this course was checked, so treat every list of TikTok ranking factors as something to test. Say the topic in the first seconds, put the phrase on screen and in the caption, and check what appears for your own query. On Reddit, read each community's rules first. Most ban promotion.</p>
+<p>People search in both. TikTok's help page on search couldn't be opened when this course was checked, so treat every list of TikTok ranking factors as something to test. Say the topic in the first seconds, put the phrase on screen and in the caption, and check what appears for your own query. On Reddit, read each community's rules first. Many limit or ban promotion.</p>
 <h2>Which one should you learn deeply?</h2>
 <p>If you sell services to businesses, YouTube is usually the only one here that fits your buyers. Learn the others well enough to answer a question, then stop.</p>`,
   right: ["A title that states the result", `"I audited a dental website in 10 minutes. Here are the 5 problems." The viewer knows the topic, the length and the payoff. The video then has to deliver, because watch time is part of the measure.`],
