@@ -176,7 +176,7 @@ List the results with their URLs. Don't open any page.</code></pre>
     ["Which signal does YouTube name for search?", ["Watch time for that query", "Number of links to your site", "Video file size", "Channel age"], "Engagement for the query is one of the signals it describes."],
     ["How long is Apple's keyword field?", ["100 characters", "30 characters", "500 characters", "Unlimited"], "Separate terms with commas and don't repeat words from the title."],
     ["What applies to every search box?", ["Match the query, win the click, satisfy the person", "Collect backlinks, raise authority, publish more often", "Write the longest description that the box allows", "Add schema, so that the platform can read the page"], "The signals differ, but the three questions stay the same."],
-    ["How should you speak about TikTok ranking factors?", ["As something to test, because official documentation is thin", "As proven facts, because so many creators repeat them", "As the same as Google's, because both are search engines", "As irrelevant, because nobody searches for things on TikTok"], "Label it as a hypothesis."]
+    ["How should you speak about TikTok ranking factors?", ["As something to test, unless TikTok itself confirms them", "As proven facts, because so many creators repeat them", "As the same as Google's, because both are search engines", "As irrelevant, because nobody searches for things on TikTok"], "Label it as a hypothesis."]
   ],
   read: ["yt", "apple", "amazon"] },
 
@@ -185,14 +185,14 @@ List the results with their URLs. Don't open any page.</code></pre>
   body: `
 <h2>Measure in layers</h2>
 {{funnel}}
-<p>Work from the bottom up. If enquiries rise while clicks fall, the work is going well. If clicks rise while enquiries stay flat, it isn't.</p>
+<p>Work from the bottom up. If enquiries rise while clicks fall, that is a good sign, once the counts are big enough to trust. If clicks rise while enquiries stay flat, it isn't.</p>
 <h2>Where each number comes from</h2>
 <div class="scroll"><table>
 <thead><tr><th>Question</th><th>Source</th><th>Limit</th></tr></thead>
 <tbody>
 <tr><td>Are we shown and clicked in Google?</td><td>Search Console Performance report</td><td>Position is an average</td></tr>
 <tr><td>Are we shown in Google's AI answers?</td><td>Generative AI performance report, with clicks and impressions [[gaiperf]]</td><td>Leaves out the Gemini app</td></tr>
-<tr><td>Who came from ChatGPT and others?</td><td>Google Analytics, AI Assistant channel [[gachan]]</td><td>Only when a referrer is passed on. Leaves out AI Overviews and AI Mode.</td></tr>
+<tr><td>Who came from ChatGPT and others?</td><td>Google Analytics, AI Assistant channel [[gachan]]</td><td>Only when a referrer is passed on. Leaves out AI Overviews and AI Mode. Google's page doesn't name Perplexity or Claude, so check Referral too.</td></tr>
 <tr><td>Are we named in AI answers?</td><td>Your own prompt set, repeated</td><td>A sample, not a ranking</td></tr>
 <tr><td>Did it bring business?</td><td>Enquiries and sales, plus "How did you hear about us?"</td><td>People forget</td></tr>
 </tbody></table></div>
@@ -213,7 +213,7 @@ List the results with their URLs. Don't open any page.</code></pre>
   tasks: ["Build a one-page monthly report template for a client, with no more than eight numbers.", "Fill it in with your own baseline from day 7.", "Add one sentence to each number that says what you would do if it fell.", "Check the next six sites for your day 15 study.", "Get ready for tomorrow's check: make a sheet with your 20 prompts and columns for engine, date, brands named, sites cited and whether you appear."],
   save: "The eight numbers you chose, and why.",
   quiz: [
-    ["Which sentence is honest?", ["We were named in 14 of 40 answers this month", "We rank second in ChatGPT for our main keyword", "We now own AI search in our part of the market", "Our AI visibility score rose from 71 to 87"], "It states the sample and can be checked."],
+    ["Which sentence is honest and shows its sample?", ["We were named in 14 of 40 answers this month", "We rank second in ChatGPT for our main keyword", "We now own AI search in our part of the market", "Our AI visibility score rose from 71 to 87"], "It states the sample and can be checked."],
     ["Where do AI Overview clicks appear?", ["Search Console's Generative AI performance report", "The AI Assistant channel report in Google Analytics", "Nowhere, because Google doesn't report them", "Bing Webmaster Tools' AI Performance report"], "Google Analytics keeps them out of the AI Assistant channel."],
     ["Clicks fell 10% and enquiries rose 30%. What do you tell the client?", ["Enquiries matter more, but check the counts before you credit the work", "The campaign worked, because a 30% rise can't happen by chance", "The campaign failed, because fewer people reached the site", "Buy ads at once, so that the lost clicks come back during this month"], "Enquiries sit closer to money. But a 30% rise could be 10 to 13, which may be luck."],
     ["What is the difference between a mention and a citation?", ["A mention names you, a citation links to your page", "A mention is unpaid, a citation has to be paid for", "A mention needs schema, a citation needs a link", "They are two words for the same thing"], "You can have either one without the other."]
@@ -250,7 +250,7 @@ List the results with their URLs. Don't open any page.</code></pre>
   save: "Your count for each engine, with prompts that name your brand counted separately, the minutes it took, and your test plan.",
   quiz: [
     ["Why is a split test stronger than before and after?", ["Outside changes hit both halves equally", "It gives an answer within a day or two", "Google gives tested pages a small boost", "It needs no measuring once it has started"], "The comparison group absorbs seasons and updates."],
-    ["What must you decide before a test starts?", ["The measure and the end date", "The headline of the case study", "The price increase", "The number of links"], "Otherwise you will stop when the result looks good."],
+    ["What must you decide before a test starts?", ["The measure and the end date", "The list of pages to change next", "The wording of the client report", "The price of the next test"], "Otherwise you will stop when the result looks good."],
     ["You edited a page and a citation came back the next day. What does it prove?", ["Nothing on its own", "The edit worked", "ChatGPT recrawled at once", "Your schema is right"], "About three quarters of lost citations return by themselves within 20 days."],
     ["What is the business reason to time your AI check?", ["To know what the monthly service costs you to deliver", "To show the client how much faster AI is than a person", "To prove to Google that the check was done by a person", "To make the monthly report shorter for the client"], "Price and capacity depend on it."]
   ],
@@ -315,7 +315,7 @@ List the results with their URLs. Don't open any page.</code></pre>
     ["Which bot must be allowed for ChatGPT search?", ["OAI-SearchBot", "GPTBot", "Google-Extended", "ClaudeBot"], "GPTBot is for training."],
     ["What did a matched test find about adding schema?", ["No short-term rise in AI citations", "AI citations roughly doubled within a month", "AI citations rose, but only in ChatGPT", "Google removed many of the changed pages"], "It still helps eligibility for rich results."],
     ["A page is noindexed, slow and has a weak title. What do you fix first?", ["The noindex", "The speed", "The title", "All at once"], "Nothing else matters until it can be listed."],
-    ["What does relative change of 38% mean if clicks were 10 per 100 searches and then fell?", ["About 6 per 100 remain", "Clicks are now 38 per 100", "Clicks fell to zero", "About 9.6 per 100 remain"], "10 minus 38% of 10 is 6.2."],
+    ["What does relative change mean here? Clicks were 10 per 100 searches, then fell by 38%.", ["About 6 per 100 remain", "Clicks are now 38 per 100", "Clicks fell to zero", "About 9.6 per 100 remain"], "10 minus 38% of 10 is 6.2."],
     ["Which content is a commodity?", ["10 tips for a better website", "What we learned from checking 50 clinic sites", "Our prices and why we charge them", "A video of an audit in progress"], "Anyone, or any AI, can write it."],
     ["What is the best evidence that a change worked?", ["Similar unchanged pages didn't move, and yours did", "Traffic to the whole site went up in the week after it", "The client says that more people have been calling", "A tool's score for the page rose from 62 to 91"], "The comparison rules out outside causes."],
     ["Which claim can you defend in a sales call?", ["This removes a blocker that keeps you out of ChatGPT search", "You will be the first name ChatGPT gives within a few weeks", "Google has approved the method that we use for this work", "Our clients are guaranteed a citation within 30 days"], "It is specific and true, and it promises nothing you don't control."],

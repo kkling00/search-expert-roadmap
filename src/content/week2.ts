@@ -124,7 +124,7 @@ Disallow: /</code></pre>`],
   quiz: [
     ["What does Google index for a JavaScript page?", ["The rendered HTML", "Only the raw HTML", "A screenshot", "The JavaScript source"], "Google renders, then indexes the result."],
     ["Why serve content in the raw HTML if Google can render?", ["Other bots may not run JavaScript, and it is faster", "Google lowers the rank of any page that uses JavaScript", "Structured data is ignored unless the page has no scripts", "Browsers will soon stop running scripts on public pages"], "You are covering the engines that can't or don't render."],
-    ["What is a soft 404?", ["A missing page that returns status 200", "A slow page", "A redirect to the home page that is permanent", "A page with low traffic"], "The page says \"not found\" but the server says everything is fine."],
+    ["What is a soft 404?", ["A missing page that returns status 200", "A slow page that times out for Googlebot", "A deleted page that returns status 410", "A page with low traffic"], "The page says \"not found\" but the server says everything is fine."],
     ["Which setup is worst for a public pricing page?", ["Browser rendering only", "Static pages built in advance", "Server rendering with hydration", "Plain HTML without any scripts"], "The raw HTML would contain no prices."]
   ],
   read: ["gjs", "ahcited"] },
@@ -159,7 +159,7 @@ Disallow: /</code></pre>`],
     ["Which set shows all three as good?", ["LCP 2.3 s, INP 180 ms, CLS 0.05", "LCP 3.0 s, INP 180 ms, CLS 0.05", "LCP 2.3 s, INP 350 ms, CLS 0.05", "LCP 2.3 s, INP 180 ms, CLS 0.3"], "The limits are 2.5 seconds, 200 milliseconds and 0.1."],
     ["PageSpeed shows no field data. What should your report say?", ["Lab test only, because there isn't enough visitor data", "The site passed, because no problems were recorded by visitors", "The site failed, because Google couldn't measure it", "The tool is broken, so leave speed out of the report"], "Be clear about what was measured."],
     ["Why is Vodafone's result stronger evidence than most speed claims?", ["It was an A/B test", "Vodafone is large", "Google hosted the page", "It is recent"], "Two versions ran at the same time, so other causes were controlled."],
-    ["The mobile page hides half of the desktop content. What is the danger?", ["Google may index only what is on mobile", "Google may show the page to desktop users only", "Google may remove the site's secure connection", "Google may count the page as a duplicate of itself"], "Google indexes the mobile version."]
+    ["The mobile page hides half of the desktop content. What is the danger?", ["Google may index only what is on mobile", "Google may show the page to desktop users only", "Google may index only what is on desktop", "Google may index both versions as separate pages"], "Google indexes the mobile version."]
   ],
   read: ["vitals", "vodafone", "psi", "gcwv"] },
 
@@ -234,8 +234,8 @@ Disallow: /</code></pre>`],
   save: "Your JSON-LD, the test result, and the list of mismatches.",
   quiz: [
     ["What does valid structured data give you?", ["Eligibility for some special results", "A higher ranking for the marked-up page", "A guaranteed rich result within days", "A place in ChatGPT's list of sources"], "Google decides whether to show it."],
-    ["An adviser recommends FAQ schema to win FAQ rich results in Google. What do you know?", ["Google stopped showing them in May 2026", "They only appear when a page has ten questions or more", "They only appear on phones, so check there first", "Google charges for them since this year"], "The advice is out of date."],
-    ["Which markup breaks the rules?", ["Ratings that don't appear on the page", "A product price that is also shown on the page", "An Organization logo that is also in the header", "A sameAs link to the company's LinkedIn page"], "Markup must match visible content."],
+    ["An adviser recommends FAQ schema to win FAQ rich results in Google. What do you know?", ["Google stopped showing them in May 2026", "They only appear when a page has ten questions or more", "They only appear on phones, so check there first", "Google now charges sites a fee to show them"], "The advice is out of date."],
+    ["Which markup breaks the rules?", ["Ratings that don't appear on the page", "A product price that is also shown on the page", "An Organization logo that is also in the header", "A sameAs link to a LinkedIn page that the footer also links to"], "Markup must match visible content."],
     ["What is an entity?", ["A specific thing that a search engine knows facts about", "A keyword that has high volume and low competition", "A page that has valid structured data on it", "A link from a site that Google already trusts"], "The same word can refer to several entities."]
   ],
   read: ["gsd", "gorg", "rrt"] },

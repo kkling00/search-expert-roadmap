@@ -153,7 +153,7 @@ export const week3: Lesson[] = [
 <li><b>Podcasts and partner blogs.</b></li>
 </ul>
 <h2>Reviews</h2>
-<p>Ask every customer, make it easy, and reply to each one. Google forbids offering payment, discounts or gifts for reviews [[greview]].</p>
+<p>Ask every customer, make it easy, and reply to each one. Google forbids offering payment, discounts or gifts for reviews, and asking only the customers who seem happy [[greview]].</p>
 <h2>Your own facts, on your own site</h2>
 <p>When people ask ChatGPT about a named brand, 83% of answers cited the brand's own site, and 70% cited it first [[ahcited]]. Publish clear pages for pricing, features, policies and who runs the business. You control these pages, so start there.</p>`,
   right: ["Tally's long presence", `Tally, a small form builder, said ChatGPT drove 25% of new signups for a period in spring 2025. The write-up credits brand mentions, helpful Reddit activity and its own comparison pages, not a trick [[tally]].`],
@@ -163,7 +163,7 @@ export const week3: Lesson[] = [
   quiz: [
     ["What does a 0.75 correlation between Reddit mentions and AI visibility prove?", ["They move together, but not that one causes the other", "Posting on Reddit makes AI tools mention you more", "Being mentioned by AI tools makes people post on Reddit", "A brand needs a Reddit account to be visible in AI answers"], "Brand size and other causes can drive both."],
     ["What happened to Reddit citations in ChatGPT between March and late September 2026?", ["They fell by about 88%", "They doubled within six months", "They stayed at about the same level", "They were blocked by a court order"], "Single-channel plans age badly."],
-    ["Which way of getting Google reviews is allowed?", ["Asking all customers, with no reward", "10% off the next visit for any honest review", "Asking staff and their families to post", "Asking only the customers who seemed happy"], "Incentives and fake reviews break the policy."],
+    ["Which way of getting Google reviews is allowed?", ["Asking all customers, with no reward", "10% off the next visit for any honest review", "Asking staff and their families to post", "Asking only the customers who seemed happy"], "Google bans rewards, reviews from staff or family, and asking only happy customers."],
     ["For questions about a named brand, which source does ChatGPT cite most often?", ["The brand's own site", "Wikipedia, if it has a page", "Reddit threads about the brand", "News stories about the brand"], "83% of answers to brand questions did."]
   ],
   read: ["ahmention", "greview", "mspoison"] },

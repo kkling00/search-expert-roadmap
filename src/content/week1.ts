@@ -230,7 +230,7 @@ export const week1: Lesson[] = [
 <tr><td>Clicks and impressions, last 28 days</td><td>Search Console, Performance report</td></tr>
 <tr><td>AI clicks and impressions</td><td>Search Console, Generative AI performance report. It covers AI Overviews and AI Mode, and leaves out the Gemini app [[gaiperf]].</td></tr>
 <tr><td>Visits from AI tools</td><td>Google Analytics, "AI Assistant" channel, if you have it installed [[gachan]]</td></tr>
-<tr><td>Speed</td><td>PageSpeed Insights, the mobile performance score. Day 11 explains it. [[psi]]</td></tr>
+<tr><td>Speed</td><td>PageSpeed Insights, the mobile performance score. Day 11 covers the numbers behind it. [[psi]]</td></tr>
 <tr><td>Named in AI answers</td><td>Run five of your 20 prompts by hand and count</td></tr>
 </tbody></table></div>
 <p>A new site will show zeros, and the Generative AI report may not appear at all yet [[gaiperf]]. That is a fine baseline. Write the zeros down.</p>
@@ -241,9 +241,9 @@ export const week1: Lesson[] = [
   tasks: ["Fill in the baseline table for your site.", "Run five prompts in two AI tools and save the answers.", "Explain the five review topics aloud, without notes."],
   save: "Your baseline numbers with today's date.",
   quiz: [
-    ["Which report shows clicks from Google's AI Overviews and AI Mode?", ["The Generative AI performance report in Search Console", "The acquisition report for organic search in Google Analytics", "The AI Assistant channel report in Google Analytics", "The interest over time chart in Google Trends"], "It covers both surfaces, but not the Gemini app."],
+    ["Which report shows clicks from Google's AI Overviews and AI Mode?", ["The Generative AI performance report in Search Console", "The Core Web Vitals report for mobile in Search Console", "The AI Assistant channel report in Google Analytics", "The interest over time chart in Google Trends"], "It covers both surfaces, but not the Gemini app."],
     ["You were cited yesterday and not today. What is the best reading?", ["Normal variation until it lasts for several days", "A penalty for something you changed on the page", "A sign that your schema stopped working yesterday", "Proof that a competitor has replaced you for good"], "Citations come and go daily. Look at several days."],
-    ["What does an \"AI Assistant\" channel visit in Google Analytics leave out?", ["AI Overviews and AI Mode", "ChatGPT on a laptop", "Copilot and Gemini", "Perplexity and Claude"], "Google's definition excludes them, so they stay under organic search."],
+    ["What does an \"AI Assistant\" channel visit in Google Analytics leave out?", ["AI Overviews and AI Mode", "ChatGPT on a laptop", "Copilot and Gemini", "DeepSeek and Grok in a browser"], "Google's definition excludes them, so they stay under organic search."],
     ["What makes a baseline useful?", ["It is dated and can be repeated the same way", "It covers every keyword the business could ever want", "It is measured on your best day of the month", "It comes from a paid tool that clients recognize"], "You need to run the same check later and compare."]
   ],
   read: ["gscstart", "gaiperf", "ahstable"] }
