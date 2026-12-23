@@ -53,10 +53,10 @@ export const week1: Lesson[] = [
 <p>Google runs many ranking systems together. Its public list includes systems that understand meaning, systems that study links between pages (PageRank is still one of them), freshness systems, and systems that filter spam [[grank]].</p>
 <p>Nobody outside Google has the weights. Any chart that says "links are 21% of the algorithm" is a survey or a guess.</p>
 <h2>Core updates</h2>
-<p>Several times a year Google makes broad changes called core updates. They don't target single sites [[gcore]]. In 2026 the status dashboard lists core updates starting in March, May, November and late November, plus several spam updates [[gstatus]]. It has also announced a January 2027 core update [[gstatus]], which falls inside your 30 days. You will use it as live practice on day 20.</p>`,
+<p>Several times a year Google makes broad changes called core updates. They don't target single sites [[gcore]]. In 2026 Google released core updates in March, May, November and December, plus several spam updates [[gstatus]]. The dashboard lists the December one under 24 November, but that was only the advance notice. It was released on 2 December [[decupdate]]. Google has also announced a core update for January 2027, without giving a day [[gstatus]]. If it starts during your 30 days, use it as live practice on day 20.</p>`,
   right: ["Fix the step that is broken", `If Search Console says "Discovered, currently not indexed", the page was found but not fetched. You would look at internal links and server capacity. If it says "Crawled, currently not indexed", Google saw the page and chose not to keep it. You would look at duplication and usefulness.`],
   wrong: ["LinkedIn vanished for ten hours", `In May 2020 the main LinkedIn pages dropped out of Google for about ten hours. The cause wasn't confirmed. The likely one, by outside analysis, was a removal request in Search Console, which hides pages without deleting them from the index. That would explain why everything came back at once [[linkedin]]. Know what a button does to indexing before you press it.`],
-  tasks: ["Search Google for <code>site:</code> plus your own site's address. Note which pages appear.", "In Search Console, run URL Inspection on your home page. Note whether it is indexed, and which canonical Google picked. If Search Console isn't set up, set it up now with a free HTML tag.", "Pick any large website and find one page that isn't indexed. Guess which step it failed at."],
+  tasks: ["Search Google for <code>site:</code> plus your own site's address. Note which pages appear.", "In Search Console, run URL Inspection on your home page. Note whether it is indexed, and which canonical Google picked. If Search Console isn't set up, set it up now with a free HTML tag.", "Pick any large website and find one page that isn't indexed. Guess which step it failed at.", "Verify your site in Bing Webmaster Tools, and add Google Analytics if you don't have it. Both need time to collect data before you use them on days 23 and 27."],
   save: "List your pages and the step each one has reached.",
   quiz: [
     ["Put these in the right order.", ["Discover, crawl, render, index, serve", "Crawl, discover, index, render, serve", "Index, crawl, render, serve, discover", "Render, crawl, index, discover, serve"], "A page must be known, fetched and rendered before it can be stored and shown."],
@@ -75,11 +75,11 @@ export const week1: Lesson[] = [
 <li><b>Training:</b> what it absorbed before release. It is general, dated, and carries no links.</li>
 <li><b>Grounding:</b> what it looks up while answering. It is fresh, and it can link to sources. Another name is retrieval-augmented generation, or RAG.</li>
 </ul>
-<p>Google says the two are completely independent and offers separate controls for each [[gcontrols]]. You can influence grounding within weeks. You can barely influence training, and not on any schedule you control.</p>
+<p>Google says the two are completely independent and offers separate controls for each [[gcontrols]]. You can influence grounding by publishing and improving pages, but it takes patience. Ahrefs followed about 220,000 new pages for 220 days. ChatGPT cited 0.87% of them, and those took a median of 76 days [[ahcited]]. You can barely influence training, and not on any schedule you control.</p>
 {{rag}}
 <h2>Query fan-out</h2>
-<p>The system rarely searches for the user's exact words. It writes several smaller searches and combines the results. Google calls this query fan-out [[gaiguide]]. In one test of 7,500 ChatGPT answers, only 0.2% of searches copied the question word for word. For pricing questions it often added "price" or "review" [[ahcited]].</p>
-<p>ChatGPT doesn't always search. In 66.6 million free, logged-out responses, 14.4% contained fan-out queries, with about 1.6 queries each [[ahfanout]]. For the rest, there may be no web page to win.</p>
+<p>The system rarely searches for the user's exact words. It writes several smaller searches and combines the results. Google calls this query fan-out [[gaiguide]]. In one test of 7,500 ChatGPT answers, only 0.2% of searches copied the question word for word. For questions about products and prices, the word it added most was "price", in 16% of answers [[ahcited]].</p>
+<p>ChatGPT doesn't always search. In 66.6 million free, logged-out responses, 14.4% contained fan-out queries, with about 1.6 queries each [[ahfanout]]. Ahrefs warns that this isn't the same as the share that searched the web. Still, for many questions there may be no web page to win.</p>
 <h2>How the lookup finds you</h2>
 <ul>
 <li><b>Lexical search</b> matches words. It is good for names, codes and prices.</li>
@@ -91,7 +91,7 @@ export const week1: Lesson[] = [
 <p>You may read that you must write in "chunks" for AI. Google says you don't need to for its features [[gaiguide]]. A clear section with a heading that says what it covers helps readers anyway, so do it for them.</p>
 <h2>Four stages in Google's version</h2>
 <p>Google describes four stages for links in its AI answers: ranked results, related searches from the fan-out, grounding and checking, and then display, where it balances relevance with layout and a mix of sources [[gattr]]. So you can rank well and still not be shown, because the last stage wants variety.</p>`,
-  right: ["Covering the question behind the question", `For "How much does Sling cost per month?", ChatGPT searched for "Sling TV monthly price 2026 plans" [[ahcited]]. A page with a clear plan table, a date and the word "price" matches that search. Think about the search the machine would write.`],
+  right: ["Covering the question behind the question", `For "How much does a Sling cost per month?", ChatGPT searched for "Sling TV monthly price 2026 plans" [[ahcited]]. A page with a clear plan table, a date and the word "price" matches that search. Think about the search the machine would write.`],
   wrong: ["Making one page for every fan-out query", `Google's guide says building pages for every query variation mainly to manipulate results breaks its scaled content abuse policy [[gaiguide]]. One strong page that covers the topic beats forty thin ones.`],
   tasks: ["Draw the question-to-answer path on paper without looking. Then compare it with the diagram.", "Ask ChatGPT a buying question with search turned on. Open the sources and write down the searches you think it ran.", "Write five searches an AI might run for: \"Is it worth paying for an SEO audit for a small clinic?\""],
   save: "Your five fan-out searches, and which of them your site could answer today.",
@@ -115,16 +115,16 @@ export const week1: Lesson[] = [
 </ul>
 <p>The fastest way to read intent is to look at what already ranks. If all ten results are comparison lists, your sales page won't win that query. The results page shows you what Google believes people want.</p>
 <h2>Intent decides whether AI answers appear</h2>
-<p>Seer studied 53 brands and found AI Overviews on 36% of informational queries, 8% of commercial ones and 5% of transactional ones. Comparison wording triggered them far more, at 95.4% [[seer]].</p>
+<p>Seer studied 53 brands and found AI Overviews on 36% of informational queries, 8% of commercial ones and 5% of transactional ones. Among the informational queries, comparisons such as "X vs Y" triggered them most, at 95.4% (267 of 280) [[seer]].</p>
 {{aiobyintent}}
 <h2>What AI answers do to clicks</h2>
 <p>Several studies agree on the direction and differ on the size.</p>
 <ul>
 <li><b>Pew</b> watched 900 US adults in March 2025. They clicked a normal result on 8% of visits with an AI summary, against 15% without one [[pew]].</li>
 <li><b>Ahrefs</b> found that AI Overviews go with a 58% lower click rate for position one, using December 2025 data [[ahctr]]. The baseline is an estimate.</li>
-<li><b>Agarwal and Sen</b> ran a randomized experiment, the strongest design of the three. AI Overviews cut organic clicks by about 38% on the queries where they appeared [[rct]].</li>
+<li><b>Agarwal and Sen</b> ran a randomized experiment, the strongest design of the three. AI Overviews cut organic clicks by about 40% on the queries where they appeared. The first draft said 38% [[rct]], and the authors' own article in August said 39.8% [[promarket]]. It is a working paper about people using Chrome on computers in the US.</li>
 </ul>
-<p>The practical reading: "learn" queries are losing clicks. "Buy", "go" and local queries are holding up better. Don't build a business on simple definitions.</p>
+<p>The practical reading: "learn" queries are the most exposed. "Buy" queries showed far fewer AI Overviews, at 5%, but they aren't safe, and informational "near me" queries showed one 76.9% of the time [[seer]]. Don't build a business on simple definitions.</p>
 <h2>AI searches hold several intents at once</h2>
 <p>Alphabet says AI Mode queries are three times longer than traditional ones [[q3call]]. "Plan a clinic website under £1,000 that ranks in Leeds" holds budget, place and goal in one line. Pages that state prices, places and limits clearly are easier to match to requests like that.</p>`,
   right: ["Matching the page to the demand", `Zapier built pages for each pair of apps it connects, such as one app with another. People were already searching for those pairs, and the product did what each page promised. Those pages brought about 16% of its organic traffic in Ahrefs' 2022 data [[zapier]].`],
@@ -134,7 +134,7 @@ export const week1: Lesson[] = [
   quiz: [
     ["All ten results for a query are comparison lists. You have a sales page. What is the smart move?", ["Create or get into a comparison, or pick another query", "Add the keyword to your sales page more often", "Buy links to the sales page", "Add FAQ schema to the sales page"], "The results show what searchers want. A sales page is the wrong type."],
     ["Which study used a randomized experiment?", ["Agarwal and Sen", "Ahrefs", "Seer", "SE Ranking"], "Random assignment supports a cause-and-effect claim better than comparing two groups of keywords."],
-    ["In Seer's data, which wording triggered AI Overviews most?", ["Comparison queries", "Transactional queries", "Brand logins", "Local map queries"], "Comparison queries triggered them 95.4% of the time."],
+    ["In Seer's data, which wording triggered AI Overviews most?", ["Comparison queries", "Transactional queries", "Brand logins", "Local map queries"], "Among informational queries, comparisons triggered them 95.4% of the time."],
     ["Which query is most likely to still produce a click?", ["\"book emergency plumber near me\"", "\"what does SEO stand for\"", "\"how many grams in an ounce\"", "\"capital of Peru\""], "The searcher must act somewhere. The others are answered on the page."]
   ],
   read: ["pew", "seer", "rct"] },
@@ -165,9 +165,9 @@ export const week1: Lesson[] = [
 <p>Tool volumes come from samples and models. Use them to compare two keywords, not to forecast visits. Google says third-party tools have no access to its internal data [[gthird]].</p>
 <h2>Prompts are not keywords</h2>
 <p>People give AI tools longer requests with more context. There is no official public list of ChatGPT prompts with volumes, so any "prompt volume" number is a model. Write 20 prompts the way your buyer would speak. Include their business type, place and budget. You will reuse this set on day 28 to measure AI answers.</p>`,
-  right: ["Answering the exact problem in the buyer's words", `A page titled "What does a website audit include, and what does it cost?" mirrors how a small business owner asks. It gives the price, a sample and the limits. Ahrefs found that pages ChatGPT cites tend to have titles closer in meaning to the question [[ahcited]].`],
+  right: ["Answering the exact problem in the buyer's words", `Made-up example. A page titled "What does a website audit include, and what does it cost?" mirrors how a small business owner asks. It gives the price, a sample and the limits. Ahrefs found that pages ChatGPT cites tend to have titles closer in meaning to the question [[ahcited]].`],
   wrong: ["Targeting \"SEO\" because it has the most volume", `A new site can't win that word, and the person typing it might want a definition, a course or a job. High volume with unclear intent is the classic beginner trap.`],
-  tasks: ["Collect 30 questions from at least three of the sources above. Note where each came from.", "Score each one from 0 to 8 with the four checks.", "Write your 20-prompt set in natural language. Don't put your brand name in at least 15 of them."],
+  tasks: ["Collect 30 questions from at least three of the sources above. Note where each came from.", "Score each one from 0 to 8 with the four checks.", "Write your 20-prompt set in natural language. Don't put your brand name in at least 15 of them.", "Find the gap: list ten questions that two competitors answer on their sites and you don't."],
   save: "Your top 10 questions with scores, and the 20 prompts. You will need the prompts on day 28.",
   quiz: [
     ["What is tool search volume good for?", ["Comparing keywords with each other", "Forecasting exact visits", "Proving intent to buy", "Measuring ChatGPT prompts"], "Volumes are modelled estimates."],
@@ -191,7 +191,7 @@ export const week1: Lesson[] = [
 <li><b>Which engine, and when?</b> A Google fact isn't a ChatGPT fact. A 2024 finding may be dead.</li>
 </ol>
 <h2>Worked example: schema and AI citations</h2>
-<p>You will often read that pages with schema get cited more. It is true that about 53% of AI-cited pages have schema. Ahrefs then tested it. It tracked 1,885 pages that added schema against 4,000 matched pages that didn't. ChatGPT and AI Mode citations moved by about 2%, which could be chance, and AI Overview citations fell by 4.6% [[ahschema]]. Good sites tend to have schema. The schema wasn't what earned the citation.</p>
+<p>You will often read that pages with schema get cited more. It is true that about 53% of AI-cited pages have schema. Ahrefs then tested it. It tracked 1,885 pages that added schema against 4,000 matched pages that didn't. ChatGPT and AI Mode citations moved by about 2%, which could be chance, and AI Overview citations fell by 4.6% [[ahschema]]. Good sites tend to have schema, so the 53% doesn't show that schema earns citations. The test only covered pages that were already cited often, for 30 days, so it can't say what schema does for a page that AI tools haven't found yet.</p>
 <h2>Common claims, rated</h2>
 <div class="scroll"><table>
 <thead><tr><th>Claim</th><th>Rating</th><th>Why</th></tr></thead>
@@ -201,17 +201,17 @@ export const week1: Lesson[] = [
 <tr><td>Answer in the first line to get cited</td><td>Weak</td><td>Cited and skipped pages looked almost the same on this in ChatGPT [[ahcited]]. Do it for readers.</td></tr>
 <tr><td>Give the page a clear answer to the question</td><td>Good support</td><td>54% of cited pages had one, against 22% of skipped pages [[ahcited]].</td></tr>
 <tr><td>Brand mentions raise AI visibility</td><td>Likely, not proven</td><td>Strong correlation across 10,000 brands, and Ahrefs says it can't claim a cause [[ahmention]].</td></tr>
-<tr><td>GEO tactics raise visibility 40%</td><td>Misquoted</td><td>The paper found up to 40% on the authors' own benchmark, not in live products [[geo]].</td></tr>
+<tr><td>GEO tactics raise visibility 40%</td><td>Misquoted</td><td>The 40% is the best result on the authors' own benchmark. A smaller test on Perplexity found up to 37% [[geo]].</td></tr>
 </tbody></table></div>`,
   right: ["Correcting yourself in public", `Ahrefs first wrote that 14.4% of ChatGPT responses searched the web. It later corrected the wording to "contained fan-out queries" and said so on the page [[ahfanout]]. Trust sources that show their corrections.`],
-  wrong: ["Quoting a number that lost its meaning", `One news article described the randomized study's result as a drop of "39.8 percentage points". The study reports a relative drop of about 38% [[rct]]. If clicks fall from 10 to 6 per 100, that is 40% but only 4 points. Mixing them up can make a finding look ten times bigger.`],
+  wrong: ["Quoting a number that lost its meaning", `One news article gave the randomized study's result as a change of 39.8 percentage points [[techtimes]]. The authors reported a relative drop of 39.8 percent [[promarket]]. If clicks fall from 10 to 6 per 100, that is 40% but only 4 points. In that case, mixing them up makes the finding look ten times bigger.`],
   tasks: ["Find three SEO or GEO claims on LinkedIn, X or YouTube. Rate each with the four questions.", "Rewrite one of them so that it is accurate.", "Check your own site for any claim you couldn't defend. Fix the wording."],
   save: "Three claims, your rating, and the honest version of one.",
   quiz: [
     ["Clicks fall from 10 per 100 searches to 6 per 100. Which description is right?", ["Down 40%, or 4 percentage points", "Down 40 percentage points", "Down 4%", "Down 60%"], "Relative change is 4 out of 10. The point change is 10 minus 6."],
     ["53% of cited pages have schema. What does that prove about schema causing citations?", ["Nothing on its own", "Schema doubles citations", "Schema is required", "Schema harms citations"], "Good sites may simply be more likely to have it. The matched test found almost no change."],
     ["Which is the strongest evidence that a tactic works?", ["A controlled test with a comparison group", "A vendor case study with one client", "A poll of experts", "A viral post with a screenshot"], "Only the test rules out that something else changed."],
-    ["The GEO paper's 40% figure applies to what?", ["The authors' own benchmark", "All ChatGPT answers", "Google AI Overviews", "Bing Copilot"], "It was not measured on live commercial products."]
+    ["The GEO paper's 40% figure applies to what?", ["The authors' own benchmark", "All ChatGPT answers", "Google AI Overviews", "Bing Copilot"], "A separate, smaller test on Perplexity gave up to 37%."]
   ],
   read: ["ahschema", "geo", "gthird"] },
 
@@ -232,7 +232,7 @@ export const week1: Lesson[] = [
 <tr><td>Speed</td><td>PageSpeed Insights [[psi]]</td></tr>
 <tr><td>Named in AI answers</td><td>Run five of your 20 prompts by hand and count</td></tr>
 </tbody></table></div>
-<p>A new site will show zeros. That is a fine baseline. Write the zeros down.</p>
+<p>A new site will show zeros, and the Generative AI report may not appear at all yet [[gaiperf]]. That is a fine baseline. Write the zeros down.</p>
 <h2>Say it back</h2>
 <p>Explain these without notes: the five steps of search, training against grounding, query fan-out, the four intents, and the four evidence questions. If you get stuck on one, reopen that lesson.</p>`,
   right: ["Dating everything", `"On 30 December, 0 of 5 prompts named us" is useful in February. "We weren't really showing up" is not.`],

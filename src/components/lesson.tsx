@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { best, count, missed, nice, shuffled, stateOf, type Quizzed } from "@/lib/logic";
+import { best, comeback, count, nice, shuffled, stateOf, type Quizzed } from "@/lib/logic";
 import { emptyDay } from "@/lib/record";
 import { save, useRecord } from "@/lib/store";
 import { SaveStatus } from "./nav";
@@ -82,7 +82,7 @@ export function Quiz({ id, review, own, bank }: { id: string; review: boolean; o
     <>
       {/* A review quiz depends on earlier answers, so it waits for the record. */}
       {review && !loaded ? <p className="text-second">Opening your record</p>
-        : <Round key={round} id={id} review={review} own={own} extra={() => missed(bank, view.days)} round={day.quiz.length} retry={round > 0} again={() => setRound(round + 1)} />}
+        : <Round key={round} id={id} review={review} own={own} extra={() => comeback(id, bank, view.days)} round={day.quiz.length} retry={round > 0} again={() => setRound(round + 1)} />}
       {day.quiz.length > 0 && <p className="mt-4 text-sm text-mute">Attempts: {day.quiz.map((t) => `${t.score} of ${t.total} on ${nice(t.at)}`).join(", ")}</p>}
     </>
   );
@@ -115,7 +115,7 @@ function Round({ id, review, own, extra, round, retry, again }: { id: string; re
 
   return (
     <form ref={form} onSubmit={(e) => { e.preventDefault(); check(); }}>
-      {review && <p className="mb-4 text-second">{added ? `${added === 1 ? "1 question" : `${added} questions`} you missed earlier ${added === 1 ? "is" : "are"} added at the end.` : "Questions you miss in the lessons come back here."}</p>}
+      {review && <p className="mb-4 text-second">{added ? `${added === 1 ? "1 question" : `${added} questions`} from earlier days, including any you missed, ${added === 1 ? "is" : "are"} added at the end.` : "Questions you miss in the lessons come back here, even if you got them right on a second try."}</p>}
       {items.map((q, i) => {
         const right = picks[q.id] === 0;
         return (

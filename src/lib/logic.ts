@@ -15,16 +15,23 @@ export type Quizzed = { id: string; day: number; q: string; options: string[]; w
 export const questionsOf = (l: Lesson): Quizzed[] =>
   l.quiz.map(([q, options, why]: Question, i) => ({ id: `${l.id}q${i + 1}`, day: Number(l.id.slice(1)), q, options, why }));
 
-/** Earlier questions a review day can bring back: that week's, or the whole course on the last day. */
-export const bankFor = (lesson: Lesson, lessons: Lesson[]) =>
-  lesson.review ? lessons.filter((l) => l.id < lesson.id && (lesson.id === "d30" || l.week === lesson.week)).flatMap(questionsOf) : [];
+/** Every earlier question, for a review day to draw from. */
+export const bankFor = (lesson: Lesson, lessons: Lesson[]) => (lesson.review ? lessons.filter((l) => l.id < lesson.id).flatMap(questionsOf) : []);
 
-/** The newest answer to each question decides whether it still counts as missed. */
+/** A same-day retry only shows short-term memory, so a miss is cleared by a later review and nothing else. */
 export function missed(bank: Quizzed[], days: Record<string, DayRecord>) {
-  const last: Record<string, { at: string; ok: number }> = {};
-  for (const d of Object.values(days)) for (const t of d.quiz) for (const [id, ok] of Object.entries(t.a))
-    if (!last[id] || last[id].at < t.at) last[id] = { at: t.at, ok };
-  return bank.filter((q) => last[q.id] && !last[q.id].ok);
+  const verdict: Record<string, { at: string; ok: number; review: boolean }> = {};
+  for (const [day, d] of Object.entries(days)) for (const t of d.quiz) for (const [id, ok] of Object.entries(t.a)) {
+    const review = !id.startsWith(day), old = verdict[id];
+    if (!old || (review !== old.review ? review : review ? t.at > old.at : t.at < old.at)) verdict[id] = { at: t.at, ok, review };
+  }
+  return bank.filter((q) => verdict[q.id] && !verdict[q.id].ok);
+}
+
+/** What a review day adds: every open miss, then six questions from at least a week ago. */
+export function comeback(id: string, bank: Quizzed[], days: Record<string, DayRecord>) {
+  const miss = missed(bank, days), old = bank.filter((q) => q.day <= Number(id.slice(1)) - 7 && !miss.includes(q));
+  return [...miss, ...shuffled(old.length, id).slice(0, 6).map((i) => old[i])];
 }
 
 /** Same seed, same order. The server and the browser must draw the same page. */

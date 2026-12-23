@@ -16,7 +16,7 @@ export const week2: Lesson[] = [
 <tr><td>Claude-SearchBot</td><td>Claude search quality</td><td>May reduce your visibility in Claude's answers [[antbots]]</td></tr>
 <tr><td>ClaudeBot</td><td>Anthropic training</td><td>You signal no training use [[antbots]]</td></tr>
 <tr><td>PerplexityBot</td><td>Perplexity search</td><td>Your site may not appear in its results [[pplxbots]]</td></tr>
-<tr><td>Googlebot</td><td>Google Search, including AI answers</td><td>You disappear from Google</td></tr>
+<tr><td>Googlebot</td><td>Google Search, including AI answers</td><td>Google can't read your pages, so its results and AI answers can't use what they say. A bare address may still be listed [[grobots]]</td></tr>
 <tr><td>Google-Extended</td><td>A robots.txt word, not a bot. It covers training and grounding outside Search</td><td>No effect on Search ranking [[gcontrols]]</td></tr>
 </tbody></table></div>
 <h2>robots.txt does not remove a page from Google</h2>
@@ -24,7 +24,7 @@ export const week2: Lesson[] = [
 <h2>Leaving Google's AI answers without leaving Google</h2>
 <p>Search Console now has a Search generative AI control. It decides whether your content is used in or shown by AI Overviews and AI Mode. It doesn't affect training, and it isn't a ranking signal elsewhere in Search [[gcontrols]]. A business that wants customers should normally leave this open.</p>
 <h2>Where files must live</h2>
-<p>A robots.txt file only works at the root of a host. If your site sits in a subfolder of someone else's domain, as GitHub Pages project sites do, you can't control it. That is one good reason to buy your own domain when the money allows.</p>
+<p>A robots.txt file only works at the root of a host. If your site sits in a subfolder of someone else's domain, you can't set it. GitHub Pages project sites are a special case: the file has to go in your separate <code>name.github.io</code> site, which serves the root of that address [[ghpages]]. That is one good reason to buy your own domain when the money allows.</p>
 <h2>The hidden blocker</h2>
 <p>A firewall or a service such as Cloudflare can refuse AI bots before they ever read robots.txt. Ahrefs found that 5.54% of about 140 million sites blocked OAI-SearchBot in robots.txt [[ahcited]]. Firewall blocks come on top of that.</p>`,
   right: ["Reuters decides bot by bot", `Read on 23 December 2026, the Reuters robots.txt lists the bots it accepts by name, including OAI-SearchBot and ChatGPT-User. It then blocks every bot it hasn't named, and GPTBot isn't on the list [[reutbots]]. So ChatGPT search may read most of the site, while OpenAI's training bot may not.<pre><code># shortened
@@ -36,7 +36,7 @@ Disallow: /search
 User-agent: *
 Disallow: /</code></pre>`],
   wrong: ["Blocking everything with \"AI\" in the name", `Copying a "block all AI bots" list also blocks the search bots. The owner then pays someone to find out why ChatGPT never mentions the business.`],
-  tasks: ["Read robots.txt on five sites you know. For each, say whether ChatGPT search can use it.", "Check one site as a bot would: <code>curl -A \"OAI-SearchBot\" -I https://example.com/</code> (swap in the address). Run it again without <code>-A \"OAI-SearchBot\"</code> and compare the status codes. A 403 only for the bot name is a clue, not proof, because the site may be refusing a copy of the bot and still accept the genuine one.", "Write a robots.txt that blocks training but allows search."],
+  tasks: ["Read robots.txt on five sites you know. For each, say whether ChatGPT search can use it.", "Check one site as a bot would: <code>curl -A \"OAI-SearchBot\" -I https://example.com/</code> (swap in the address). Run it again without <code>-A \"OAI-SearchBot\"</code> and compare the status codes. A 403 only for the bot name is a clue, not proof, because the site may be refusing a copy of the bot and still accept the genuine one.", "Write a robots.txt that blocks training but allows search.", "Read a server access log, your own or a public sample. Count the requests from Googlebot, OAI-SearchBot and GPTBot, and list the errors each one got. A bot's name can be copied, so say which ones you couldn't verify."],
   save: "Five sites with verdicts, and your robots.txt.",
   quiz: [
     ["A client wants out of AI training but wants to appear in ChatGPT search. What do you block?", ["GPTBot", "OAI-SearchBot", "Googlebot", "ChatGPT-User and OAI-SearchBot"], "GPTBot is for training. OAI-SearchBot is for search."],
@@ -69,7 +69,7 @@ Disallow: /</code></pre>`],
 <h2>Sitemaps</h2>
 <p>A sitemap lists the addresses you want indexed. Google says a site of about 500 pages or fewer that is well linked may not need one [[gsitemap]]. It costs nothing, so include it. List only live, indexable, canonical pages.</p>`,
   right: ["A clear path from home to detail", `Home links to Services. Services links to SEO Audit, Fixes and Monthly. Each of those links to a sample, the pricing and related questions. Everything sits within three clicks, and each page has a single address.`],
-  wrong: ["Endless filter pages", `A shop with 200 products lets Google crawl every mix of size, colour, brand and sort order. That can become tens of thousands of near-identical pages, and Google warns that this slows discovery of the pages that matter [[gfacet]].`],
+  wrong: ["Endless filter pages", `Made-up example. A shop with 200 products lets Google crawl every mix of size, colour, brand and sort order. That can become tens of thousands of near-identical pages, and Google warns that this slows discovery of the pages that matter [[gfacet]].`],
   tasks: ["Draw the current link map of your site. Mark any orphan page.", "Crawl your whole site with a free crawler, such as the free version of Screaming Frog. Note every broken link and redirect.", "Find one duplicate address on any big site and check its canonical tag in the page source."],
   save: "Your link map in words, the orphans you found, and what you will change.",
   quiz: [
@@ -109,9 +109,9 @@ Disallow: /</code></pre>`],
 <tr><td>Server rendering</td><td>Yes</td><td>Shops, listings, content that changes often</td></tr>
 <tr><td>Browser rendering only</td><td>No</td><td>Private dashboards behind a login</td></tr>
 </tbody></table></div>`,
-  right: ["Prices in plain HTML", `In one observed conversation, ChatGPT found Ahrefs' pricing straight away because it was readable [[ahcited]].`],
-  wrong: ["Prices hidden behind JavaScript", `In the same conversation, ChatGPT couldn't find the pricing of two competing tools, Profound and Peec, and blamed JavaScript [[ahcited]]. The buyer's shortlist was formed without their prices.`],
-  tasks: ["Run <code>curl -s https://example.com | grep -i \"a sentence from the page\"</code> on three sites. If nothing prints, the text isn't in the raw HTML.", "Turn off JavaScript in Chrome DevTools (Command Menu, \"Disable JavaScript\") and reload those sites.", "Find one local business site that fails. Write the finding in two sentences the owner would understand."],
+  right: ["Prices in plain HTML", `In one observed conversation, ChatGPT found Ahrefs' pricing straight away [[ahcited]].`],
+  wrong: ["Prices hidden behind JavaScript", `In the same conversation, ChatGPT couldn't find the pricing of two competing tools, Profound and Peec, and blamed JavaScript [[ahcited]]. If your prices only load with JavaScript, an AI tool may answer without them.`],
+  tasks: ["Run <code>curl -s -L https://example.com | grep -i \"a short phrase\"</code> on three sites. Pick a phrase without links, bold words or apostrophes. If nothing prints, look for it in the page source before you decide that it is missing, because a block page prints nothing either.", "Turn off JavaScript in Chrome DevTools (Command Menu, \"Disable JavaScript\") and reload those sites.", "Find one local business site that fails. Write the finding in two sentences the owner would understand."],
   save: "Your two-sentence finding, and the proof.",
   quiz: [
     ["What does Google index for a JavaScript page?", ["The rendered HTML", "Only the raw HTML", "A screenshot", "The JavaScript source"], "Google renders, then indexes the result."],
@@ -180,7 +180,7 @@ Disallow: /</code></pre>`],
 <h2>Featured snippets</h2>
 <p>You can't mark a page as a featured snippet. Google picks them [[gfeat]]. A clear question heading with a direct answer below it makes the job easier.</p>`,
   right: ["Specific title", `<p><b>Before:</b> "Home | BrightSmile"</p><p><b>After:</b> "Dentist in Leeds, open Saturdays | BrightSmile"</p><p>The second one states the service, the place and a reason to choose it. </p>`],
-  wrong: ["Stuffed title", `"Dentist Leeds, Best Dentist, Cheap Dentist, Dental Clinic, Teeth". Google names keyword stuffing in titles as something to avoid because it looks spammy to people and to Google [[gtitle]].`],
+  wrong: ["Stuffed title", `Made-up example: "Dentist Leeds, Best Dentist, Cheap Dentist, Dental Clinic, Teeth". Google names keyword stuffing in titles as something to avoid because it looks spammy to people and to Google [[gtitle]].`],
   tasks: ["Rewrite the title and description of every page on your site. Publish them if you are happy.", "Rewrite three titles from local business sites.", "Search for your page. Compare the title Google shows with the one you wrote."],
   save: "Before and after for each title.",
   quiz: [
@@ -192,7 +192,7 @@ Disallow: /</code></pre>`],
   read: ["gtitle", "gsnip", "gimg"] },
 
 { id: "d13", week: 2, title: "Structured data and entities", covers: "Structured data; entity SEO; entity consistency",
-  goal: "Add valid Organization and Service markup, and explain what it does and doesn't do.",
+  goal: "Add valid Organization markup, and explain what it does and doesn't do.",
   body: `
 <h2>Entities: things, not words</h2>
 <p>Search engines store facts about things: people, businesses, places and products. Each thing is an <b>entity</b>. "Apple" the company and "apple" the fruit are two different entities.</p>
@@ -217,8 +217,8 @@ Disallow: /</code></pre>`],
 <h2>What it doesn't do</h2>
 <p>Google says no special schema is needed for its AI features [[gaiguide]]. In a matched test, adding schema produced no short-term rise in AI citations [[ahschema]]. Microsoft does recommend schema for its AI answers [[bingguide]]. So use it for eligibility and clarity, and don't sell it as an AI trick.</p>
 <p>FAQ rich results stopped appearing in Google on 7 May 2026 [[gupdates]]. Many blogs still recommend FAQ schema for them. That is a quick test of whether an adviser is up to date.</p>`,
-  right: ["Rakuten marked up its recipes", `Rakuten added recipe structured data and improved its pages. Google's case study reports 2.7 times more traffic from search and sessions 1.5 times longer [[rakuten]]. It is an old case, from around 2017, and recipes have their own special result, so don't expect that from a service page.`],
-  wrong: ["Five stars that nobody gave", `Adding <code>AggregateRating</code> with 4.9 stars when the page shows no reviews breaks Google's rules that markup must match visible content [[gsdpol]]. It can cost you all rich results.`],
+  right: ["Rakuten marked up its recipes", `Rakuten had used recipe structured data since 2012, and worked with Google in 2017 to improve it. Google's case study reports 2.7 times more traffic from search and sessions 1.5 times longer [[rakuten]]. It is an old case, from around 2017, and recipes have their own special result, so don't expect that from a service page.`],
+  wrong: ["Five stars that nobody gave", `Adding <code>AggregateRating</code> with 4.9 stars when the page shows no reviews breaks Google's rules that markup must match visible content [[gsdpol]]. It can cost that page its rich results.`],
   tasks: ["Write Organization markup for your business and put it on the home page.", "Test it with the Rich Results Test and fix every error.", "Search your business name. List every place where the name, description or link differs."],
   save: "Your JSON-LD, the test result, and the list of mismatches.",
   quiz: [
@@ -247,7 +247,7 @@ Disallow: /</code></pre>`],
 <p>If a tool says "no sitemap found", open the address yourself. Tools fail on subfolders, bot protection and slow servers. An empty result can mean the check didn't run.</p>`,
   right: ["An audit that found the few things that mattered", `After a redesign, a consumer goods company lost 26% of its traffic. Seer's audit found 163,198 addresses without a proper redirect, about 90,000 missing pages and mismatched canonical tags. Seer reports that organic traffic later rose 126% [[seermig]]. The agency published this about its own work and doesn't name the client, so treat the result as a claim. Copy the method, which was counting each problem and fixing the costly ones first.`],
   wrong: ["The 90-page tool export", `Sending an automated PDF with 412 "errors", most of them trivial. The owner can't tell what matters, so nothing gets fixed and you look like every other seller.`],
-  tasks: ["Audit one site in full: your own, or a local business you know. Use <code>tools/audit.py</code>, Search Console if you have access, and your own eyes.", "Write the report in the four-part format, on one or two pages.", "Read it aloud as if you were the owner. Cut every word they wouldn't understand."],
+  tasks: ["Audit one site in full: your own, or a local business you know. Use the free version of Screaming Frog, PageSpeed Insights, the Rich Results Test, Search Console if you have access, and your own eyes.", "Write the report in the four-part format, on one or two pages.", "Read it aloud as if you were the owner. Cut every word they wouldn't understand.", "Turn it into a one-page offer: what is included, the price, the delivery time and what you don't promise. Show it to one prospect, using your normal approval steps before you send.", "Without notes, write the main point of two lessons from week 1. Then check them."],
   save: "The bottom line and the top three fixes from your report.",
   quiz: [
     ["Which problem do you fix first?", ["A noindex tag on the main service page", "A missing alt text", "An LCP of 2.9 seconds", "A long meta description"], "A page that can't be listed can't earn anything."],

@@ -26,7 +26,7 @@ export default function Page() {
 
       <div className="grid gap-x-12 xl:grid-cols-2">
         <section><h2 className="h2">ChatGPT sends almost all of it</h2><Fig html={bars(STATE.who as [string, number, string][], 100, "Share of visits from AI platforms, November 2026. Source: [[seranking]]")} /></section>
-        <section><h2 className="h2">Three studies found fewer clicks</h2><Fig html={bars(STATE.clicks as [string, number, string][], 100, "Drop when an AI Overview or summary appears. Methods and dates differ, so don't average them. Pew's figure is worked out from its 15% and 8%. Sources: [[rct]] [[ahctr]] [[pew]]")} /></section>
+        <section><h2 className="h2">Three studies found fewer clicks</h2><Fig html={bars(STATE.clicks as [string, number, string][], 100, "Drop when an AI Overview or summary appears. Methods and dates differ, so don't average them. Pew's figure is worked out from its 15% and 8%. Sources: [[promarket]] [[ahctr]] [[pew]]")} /></section>
       </div>
 
       <h2 className="h2">Engine by engine</h2>

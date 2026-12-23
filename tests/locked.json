@@ -8,7 +8,7 @@
 "d07": [["Fill in the baseline tab","Run five prompts in two ","Explain the five review "],["Which report shows click","You were cited yesterday","What does an \"AI Assista","What makes a baseline us"]],
 "d08": [["Read robots.txt on five ","Check one site as a bot ","Write a robots.txt that "],["A client wants out of AI","A page is blocked in rob","What does Google-Extende","robots.txt allows the bo"]],
 "d09": [["Draw the current link ma","Crawl your whole site wi","Find one duplicate addre"],["Which is the strongest p","Your products only load ","A 40-page site is told t","Which link helps Google "]],
-"d10": [["Run curl -s https://exam","Turn off JavaScript in C","Find one local business "],["What does Google index f","Why serve content in the","What is a soft 404?","Which setup is worst for"]],
+"d10": [["Run curl -s -L https://e","Turn off JavaScript in C","Find one local business "],["What does Google index f","Why serve content in the","What is a soft 404?","Which setup is worst for"]],
 "d11": [["Run PageSpeed Insights o","Run it on one slow local","Open your site on your p"],["Which set shows all thre","PageSpeed shows no field","Why is Vodafone's result","The mobile page hides ha"]],
 "d12": [["Rewrite the title and de","Rewrite three titles fro","Search for your page. Co"],["What is the main value o","Which title is best for ","Can you add a tag that t","What does good alt text "]],
 "d13": [["Write Organization marku","Test it with the Rich Re","Search your business nam"],["What does valid structur","An adviser recommends FA","Which markup breaks the ","What is an entity?"]],

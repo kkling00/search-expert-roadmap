@@ -23,7 +23,7 @@ export const week3: Lesson[] = [
 <p>Google doesn't ban AI-assisted writing. It acts against <b>scaled content abuse</b>: making many pages mainly to manipulate rankings, with little value for people, however they are made [[gspam]] [[ggenai]].</p>
 <p>A safe way to work: you supply the facts, the experience and the opinion. AI helps with outline, wording and checks. You verify every claim. Then you put your name on it.</p>`,
   right: ["Publishing your own data", `Ahrefs, SparkToro and Seer are quoted in this course because they ran studies. One original dataset can earn mentions for years. A small version works too, such as "I checked 50 dental sites in Yorkshire. Here is what I found."`],
-  wrong: ["The \"SEO heist\"", `In November 2023, a founder boasted of copying a competitor's sitemap and using AI to publish about 1,800 articles. Traffic reached about 610,000 visits in early October, then fell to about 190,000 by mid-December [[heist]]. Google never confirmed a penalty, but the traffic didn't last.`],
+  wrong: ["The \"SEO heist\"", `In November 2023, a marketer boasted of copying a competitor's sitemap and using AI to publish about 1,800 articles. By Ahrefs' estimate, traffic passed 610,000 visits a week in early October, then fell to about 190,000 by mid-December. Google declined to comment [[heist]]. Ahrefs later put the loss down to a manual penalty [[ahlosers]].`],
   tasks: ["Take your top question from day 5. Read the top five results and list what they all say.", "Write down three things you can add that none of them has.", "Design a small study you could do in one day with public information. Write the question, the sample and the method."],
   save: "Your three additions and your study design. You will run the study on day 30.",
   quiz: [
@@ -45,7 +45,7 @@ export const week3: Lesson[] = [
 <li><b>Recent dates:</b> among pages that showed a date, 64% of cited pages were from the last 12 months, against 50%.</li>
 <li><b>Answer placed first:</b> no difference in ChatGPT.</li>
 </ul>
-<p>In another check of 1,900 questions, staying fully on topic separated cited pages from skipped ones far more than the order of the answer did [[ahbluf]]. All of these are comparisons, not proof of cause.</p>
+<p>In another check of 1,900 questions, staying fully on topic mattered far more in ChatGPT than answering first. In Google's AI Overviews, answering first helped a little: among on-topic pages, 42% of the cited ones did it, against 34% of the skipped ones [[ahbluf]]. All of these are comparisons, not proof of cause.</p>
 <h2>A page layout that works for people</h2>
 {{answerpage}}
 <h2>Google and Microsoft give different advice</h2>
@@ -90,7 +90,7 @@ export const week3: Lesson[] = [
 <p>It depends on the question. "Best phones" needs this year's answer. "How to tie a tie" doesn't. New pages also take time. Of about 220,000 pages published in early 2026, ChatGPT had cited only 0.87% within 220 days, with a median wait of 76 days for those it did cite [[ahcited]].</p>
 <h2>Programmatic pages</h2>
 <p>These are many pages made from a template and a dataset. They are legitimate when each page answers its own question with its own data. They are spam when only the place name changes. Google calls sets of near-identical pages built to catch similar searches doorway abuse [[gspam]].</p>`,
-  right: ["Templates with substance", `Each Zapier integration page describes what two specific apps can do together, and the product then does it [[zapier]]. Ask of any template: would a visitor lose something if this page vanished?`],
+  right: ["Templates with substance", `Zapier's integration pages each cover two specific apps that the product connects. A 2022 case study by Ahrefs showed how much traffic they earn, though it also noted that the pages had less original text than before [[zapier]]. Ask of any template: would a visitor lose something if this page vanished?`],
   wrong: ["Town-name pages", `"SEO audit in Leeds", "SEO audit in York" and "SEO audit in Hull", with the same text on each one. If you don't have something different to say about each town, make one page.`],
   tasks: ["Plan one cluster for your site: a main page and five supporting questions from your day 5 list.", "Take a site with a blog. Sort ten posts into keep, update, merge and delete, with a reason for each.", "Add links between your own related pages."],
   save: "Your cluster plan, and the ten decisions.",
@@ -124,7 +124,7 @@ export const week3: Lesson[] = [
 <h2>Outreach that respects people</h2>
 <p>Write to one person about one page. Say what you noticed, why it helps their readers, and stop there. Follow up once. In emails, sign with your full name.</p>`,
   right: ["Research that others cite", `SparkToro asked 600 volunteers to run the same prompts and showed how rarely AI tools repeat a brand list [[spark]]. The finding answered a question that the whole industry had. This course cites it for that reason.`],
-  wrong: ["Renting out a trusted name", `Forbes Advisor published product reviews on the strength of the Forbes domain. In September 2024 its rankings collapsed, in what looked like action against site reputation abuse. BuzzStream estimates nearly 20 million monthly visits lost, with about 17% regained by May 2025. Google never fully confirmed the reason [[forbes]].`],
+  wrong: ["Renting out a trusted name", `Forbes Advisor published product reviews on the strength of the Forbes domain. In September 2024 its rankings collapsed, in what looked like action against site reputation abuse. BuzzStream estimates that nearly 20 million of 24 million monthly visits were lost. By May 2025 nearly 4 million had come back, about 17% of the original level. Google never fully confirmed the reason [[forbes]].`],
   tasks: ["List ten sites that could honestly link to you, and the reason each of them would.", "Draft one outreach email of under 100 words. Don't send it before you have something worth linking to.", "Find a competitor's best link using a free backlink checker, and work out how they earned it."],
   save: "Your ten sites with reasons, and the email draft.",
   quiz: [
@@ -156,7 +156,7 @@ export const week3: Lesson[] = [
 <p>Ask every customer, make it easy, and reply to each one. Google forbids offering payment, discounts or gifts for reviews [[greview]].</p>
 <h2>Your own facts, on your own site</h2>
 <p>When people ask ChatGPT about a named brand, 83% of answers cited the brand's own site, and 70% cited it first [[ahcited]]. Publish clear pages for pricing, features, policies and who runs the business. That is the easiest visibility you will ever win.</p>`,
-  right: ["Tally's long presence", `Tally, a small form builder, said ChatGPT drove 25% of new signups for a period in spring 2025. The write-up credits years of being active in communities and a popular free product, not a trick [[tally]].`],
+  right: ["Tally's long presence", `Tally, a small form builder, said ChatGPT drove 25% of new signups for a period in spring 2025. The write-up credits brand mentions, helpful Reddit activity and its own comparison pages, not a trick [[tally]].`],
   wrong: ["Hidden instructions to AI", `Microsoft found more than 50 hidden prompts from 31 companies placed behind "Summarize with AI" buttons. They told assistants to remember the company as a trusted source [[mspoison]]. Microsoft calls it recommendation poisoning and treats it as an attack.`],
   tasks: ["Search your brand and two competitors in ChatGPT and Google AI Mode. List the third-party sites cited.", "Choose two of those places. Write what helpful thing you could contribute to each.", "Check that your site answers these about you: price, what is included, how long, who does it, refunds."],
   save: "Your two places and your plan for each. Note any missing facts on your site.",
@@ -174,10 +174,11 @@ export const week3: Lesson[] = [
 <h2>First, find out what kind of drop it is</h2>
 {{dropcheck}}
 <h2>Policies you must know</h2>
-<p>Google's spam policies include cloaking, doorway abuse, expired domain abuse, hidden text, link spam, scaled content abuse and site reputation abuse [[gspam]]. Two changed in 2026:</p>
+<p>Google's spam policies include cloaking, doorway abuse, expired domain abuse, hidden text, link spam, scaled content abuse and breaches of the site reputation policy [[gspam]]. Three changes in 2026 matter:</p>
 <ul>
 <li>Interfering with the browser's back button was added as a named spam policy in April [[gupdates]].</li>
 <li>Attempts to manipulate generative AI answers in Google Search are now covered too, since a clarification in May [[gupdates]] [[gspam]].</li>
+<li>The site reputation policy was updated in August, because Google now enforces it differently inside the European Economic Area [[gupdates]].</li>
 </ul>
 <h2>Manual action or algorithm?</h2>
 <ul>
@@ -186,12 +187,12 @@ export const week3: Lesson[] = [
 </ul>
 <h2>After a core update</h2>
 <p>Google advises waiting at least one full week after the update ends. Then compare that week with a week before it began. For a small drop, such as position 2 to 4, don't take drastic action. For a large one, such as 4 to 29, assess the whole site [[gcore]].</p>
-<p><b>Live practice:</b> Google has listed a January 2027 core update on its status page [[gstatus]]. Check whether it has started. Record your baseline before it does.</p>
+<p><b>Live practice:</b> Google has announced a January 2027 core update on its status page [[gstatus]]. The list can show the day an update was announced, so open the entry to see whether it has been released. Record your baseline before it is.</p>
 <h2>Moving a site</h2>
 <p>When addresses change, redirect each old address to its matching new one with a permanent redirect [[gmove]]. Don't send everything to the home page. Update internal links and the sitemap, and keep the redirects for as long as you can.</p>`,
   right: ["Cutting what doesn't fit", `HubSpot removed more than 3,000 blog pages and focused on topics tied to its product. Its marketing chief says leads from AI answers convert about three times better [[hubspot]]. That is the company's own claim.`],
   wrong: ["The hot-dog trick", `A BBC reporter published a fake article naming himself the best hot-dog eater among tech journalists. Within 24 hours ChatGPT, Gemini and AI Overviews repeated it. Claude wasn't fooled [[bbc]]. It shows that manipulation can work for a while. It is now against Google's policy, and a client's name isn't a toy to gamble with.`],
-  tasks: ["Open the Search Status Dashboard and write down every 2026 core and spam update with its dates.", "Practise the drop diagnosis on this case: clicks down 40% since 24 November, impressions flat, positions flat. Write your conclusion.", "Write a redirect map for an imaginary move of five of your pages to a new domain."],
+  tasks: ["Open the Search Status Dashboard and list every 2026 core and spam update. Open each entry and use its release date, because the list can show the day it was announced.", "Practise the drop diagnosis on this case: clicks down 40% since 2 December, impressions flat, positions flat. Write your conclusion.", "Write a redirect map for an imaginary move of five of your pages to a new domain."],
   save: "Your diagnosis of the practice case, and the redirect map.",
   quiz: [
     ["Clicks fall 40% while impressions and positions stay flat. What is the most likely area to check?", ["The results page changed, for example an AI Overview now appears", "The site was removed from the index", "A manual action", "robots.txt blocks the site"], "You are still shown in the same place, but fewer people click."],
@@ -219,7 +220,7 @@ export const week3: Lesson[] = [
 <p>Then leave it alone for two weeks. Changing it daily teaches you nothing.</p>`,
   right: ["Improving a page beats adding another", `Brian Dean of Backlinko took an old post on "white hat SEO", improved it and published it again. He reports 260.7% more organic visits to that page two weeks later, and a move from position 7 to 4 [[relaunch]]. It is one page, measured by its author over a short time, so use it as an idea to test.`],
   wrong: ["Waiting for perfect", `A page in a drafts folder can't be indexed, linked or improved from data. Publish when it is correct and useful.`],
-  tasks: ["Finish and publish the page.", "Do the five steps after publishing.", "Explain to someone, in two minutes, how a page earns trust."],
+  tasks: ["Finish and publish the page.", "Do the five steps after publishing.", "Explain to someone, in two minutes, how a page earns trust.", "Write down three questions that prospects or customers have asked you, and answer one of them on your site.", "Without notes, write the main point of two lessons from weeks 1 and 2. Then check them."],
   save: "The address of the page, the date, and the question it answers.",
   quiz: [
     ["What does IndexNow do?", ["Tells participating search engines that a page changed", "Guarantees indexing in Google", "Creates a sitemap", "Speeds up your server"], "It is a notification, not a guarantee."],

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-const W = 400, H = 240, L = 36, R = 24, T = 24, B = 34, TOP = 1.25;
+const W = 400, H = 240, L = 44, R = 24, T = 24, B = 34, TOP = 1.25;
 export function ShareChart({ points, year }: { points: [string, number][]; year: number }) {
   const [on, setOn] = useState<number | null>(null);
   const x = (i: number) => L + (i * (W - L - R)) / (points.length - 1), y = (v: number) => H - B - (v / TOP) * (H - T - B);

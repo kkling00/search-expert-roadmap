@@ -40,7 +40,7 @@ export const DIAGRAMS: Record<string, string> = {
     "Hybrid search. Clear wording helps the left side, and covering the topic properly helps the right."),
 
   aiobyintent: bars([["Comparison", 95.4, "95.4%"], ["Informational", 36, "36%"], ["Commercial", 8, "8%"], ["Transactional", 5, "5%"]], 100,
-    "How often an AI Overview appeared, by type of query. The first bar is a wording group, so it can overlap with the others. Source: [[seer]]"),
+    "How often an AI Overview appeared, by type of query. The first bar is a subset of the informational queries. Source: [[seer]]"),
 
   kwscore: cards([["Demand", "Do people ask it?"], ["Value", "Would they pay?"], ["Fit", "Do you know it first-hand?"], ["Chance", "Can you beat page one?"]], "Give each check 0, 1 or 2. Start with questions that score 6 or more.", "four"),
 
@@ -49,7 +49,7 @@ export const DIAGRAMS: Record<string, string> = {
 
   baseline: flow([["Measure", "Write it down with the date"], ["Work", "Change something"], ["Measure again", "Same steps, same tools"], ["Compare", "Now you have proof", 1]], "Skip the first step and the last one can never happen."),
 
-  bots: cards([["Search bot", "Builds the index that answers use. Block it and you vanish from that product."], ["Training bot", "Collects text to teach models. Blocking it is the owner's choice."], ["User bot", "Fetches one page because a person asked. It may ignore robots.txt."]], "Ask \"which job?\" before you block anything."),
+  bots: cards([["Search bot", "Builds the index that answers use. Block it and that product can't use your pages."], ["Training bot", "Collects text to teach models. Blocking it is the owner's choice."], ["User bot", "Fetches one page because a person asked. It may ignore robots.txt."]], "Ask \"which job?\" before you block anything."),
 
   structure: fig(svg(255, "Home links to section pages, which link to detail pages. One orphan page has no links.",
     box(150, 8, 100, 34, "Home", "hl") + line(200, 42, 70, 88) + line(200, 42, 200, 88) + line(200, 42, 330, 88) +
@@ -123,7 +123,7 @@ export const DIAGRAMS: Record<string, string> = {
 
   funnel: steps([["Shown", "Impressions, and answers that name you"], ["Visited", "Clicks from search and from AI tools"], ["Contacted", "Calls, forms and messages"], ["Paid", "Sales and repeat customers"]], "The lower the number sits, the more it matters to the owner. Report the bottom first."),
 
-  stability: bars([["AI Overviews", 50, "50%"], ["AI Mode", 58, "58%"], ["ChatGPT", 59, "59%"], ["Gemini", 81, "81%"], ["Copilot", 83, "83%"]], 100, "Share of cited websites that were gone the next day. About three quarters of lost citations came back within 20 days. Source: [[ahstable]]"),
+  stability: bars([["AI Overviews", 50, "50%"], ["AI Mode", 58, "58%"], ["ChatGPT", 59, "59%"], ["Gemini", 81, "81%"], ["Copilot", 83, "83%"]], 100, "Share of cited websites that were gone the next day. Gemini and Copilot look worse partly because over half of their answers cite nobody. About three quarters of lost citations came back within 20 days. Source: [[ahstable]]"),
 
   testdesign: fig(svg(210, "In a split test the changed group rises while the unchanged group stays level",
     line(40, 170, 385, 170) + line(40, 20, 40, 170) + line(200, 20, 200, 170, "f") + txt(200, 188, "Change made", "s") +
@@ -135,5 +135,5 @@ export const DIAGRAMS: Record<string, string> = {
 
   study: flow([["Question", "One thing you can count"], ["Sample", "30 to 50, chosen by a stated rule"], ["Check", "Same steps for each one"], ["Publish", "Findings, method, limits", 1]], "A small study with a clear method beats a large one that nobody can check."),
 
-  path: flow([["Learner", "Can explain it"], ["Practitioner", "Can do it for a client", 1], ["Specialist", "Has repeated results"], ["Authority", "Others cite the findings"]], "Day 30 puts you at the second step. The next two take clients and published work.")
+  path: flow([["Learner", "Can explain it"], ["Practitioner", "Can do it for a client", 1], ["Specialist", "Has repeated results"], ["Authority", "Others cite the findings"]], "Day 30 puts you at the start of the second step. The rest takes clients and published work.")
 };
