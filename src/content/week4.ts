@@ -25,13 +25,13 @@ List the results with their URLs. Don't open any page.</code></pre>
 <p>Since November 2026 eligible businesses can claim a profile in ChatGPT. It is in beta. They can correct their details and see mentions and website clicks. Online service businesses outside the US were added on 19 November [[oaibiz]]. Check that a client is eligible before you promise it. OpenAI also sells ads, and says they are kept separate from answers [[oaiads]]. Paying doesn't buy a citation.</p>`,
   right: ["Being the official source", `The word "official" appeared in 13.1% of ChatGPT's English searches in September 2026, and "price" in 8.9%. About three quarters of its most common single-site searches went to a brand's own website [[ahfanout]]. A clear pricing page is a direct answer to how it searches.`],
   wrong: ["\"ChatGPT just uses Bing\"", `This was a common claim, and many agencies still repeat it. OpenAI's help page mentions several providers [[oaisearch]], and there is now evidence of its own index and of Google scraping [[peec]] [[resoneo]]. Say "it uses its own index and other providers, and the mix changes".`],
-  tasks: ["Run the index check for three of your pages.", "Read about claiming a business in ChatGPT. Decide whether your business should do it. Creating the account and proving identity are steps only you can do.", "Ask ChatGPT five questions about your business by name. Mark each answer right, wrong or missing.", "Check six more sites for your day 15 study. It takes about 15 minutes."],
+  tasks: ["Run the index check for three of your pages.", "Read about claiming a business in ChatGPT. Decide whether your business should do it. You will need an account and proof that the business is yours.", "Ask ChatGPT five questions about your business by name. Mark each answer right, wrong or missing.", "Check the first six sites for your day 15 study. Allow 15 to 30 minutes."],
   save: "Index check results, and any wrong facts about your business.",
   quiz: [
-    ["What are the two gates?", ["Getting found, then getting cited", "Training, then ranking", "Crawling, then paying", "Indexing, then sharing"], "A page must be retrieved before it can be chosen."],
-    ["Which statement about ChatGPT's sources is safest?", ["It uses its own index and other providers, and the mix changes", "It only uses Bing", "It only uses Google", "It never searches the web"], "The evidence points to a changing mix."],
-    ["What should sit near the top of the page code?", ["The heading and the substance of the page", "A cookie banner", "A long breadcrumb trail", "Alt text of a decorative image"], "Stored snippets are short and usually start at the top."],
-    ["A client wants to buy ChatGPT ads to be cited more. What do you tell them?", ["Ads are separate from answers, by OpenAI's account", "It works after US$1,000", "Citations are sold per click", "Ads replace OAI-SearchBot"], "They can buy ads for reach, but not a citation."]
+    ["What are the two gates?", ["Getting found, then getting cited", "Being trained on, then being ranked", "Being crawled, then being paid for", "Being indexed by Google, then being shared"], "A page must be retrieved before it can be chosen."],
+    ["Which statement about ChatGPT's sources is safest?", ["It uses its own index and other providers, and the mix changes", "It takes every result from Bing, so ranking there is enough", "It copies Google's top ten for each question that people ask", "It answers from training only and never searches the web itself"], "The evidence points to a changing mix."],
+    ["What should sit near the top of the page code?", ["The heading and the substance of the page", "A breadcrumb trail that lists every parent page", "A cookie banner and the site's main menu", "A long description of the main image"], "Stored snippets are short and usually start at the top."],
+    ["A client wants to buy ChatGPT ads to be cited more. What do you tell them?", ["Ads are separate from answers, by OpenAI's account", "Ads raise citations once you spend US$1,000 a month", "Citations are sold per click, so set a daily limit", "Ads work, but only if OAI-SearchBot is also allowed"], "They can buy ads for reach, but not a citation."]
   ],
   read: ["ahcited", "resoneo", "oaibiz"] },
 
@@ -60,13 +60,13 @@ List the results with their URLs. Don't open any page.</code></pre>
 <p>Bing's report shows a sample of the phrases its AI used to find your pages. Google's AI report shows clicks and impressions [[gaiperf]], and its Insights report groups the searches where your site appeared in AI answers [[gaiguide]]. For a small site, Bing's view is a free look at how machines phrase things.</p>`,
   right: ["Different checks for different engines", `"You are indexed in Google and eligible for AI Mode. PerplexityBot is blocked by your firewall. Claude-SearchBot is allowed." That is three facts, each checked, each with its own fix.`],
   wrong: ["Assuming one engine speaks for all", `In July 2024 Reddit changed its robots.txt and Bing stopped crawling it, which Microsoft confirmed. Google, which had signed a data deal with Reddit, still showed its results. Reddit said the block and the deal were unrelated [[redditbing]]. Someone who checked only Google would have missed that Reddit was fading from other engines. Check each engine on its own.`],
-  tasks: ["Verify a site in Bing Webmaster Tools and open AI Performance. A new site may show no data.", "Ask the same buying question in Google AI Mode, Copilot, Perplexity and Claude. Make a table of brands named and sites cited.", "Mark which cited sites appear in more than one engine. Those are your outreach targets.", "Check six more sites for your day 15 study. It takes about 15 minutes."],
+  tasks: ["Verify a site in Bing Webmaster Tools and open AI Performance. A new site may show no data.", "Ask the same buying question in Google AI Mode, Copilot, Perplexity and Claude. Make a table of brands named and sites cited.", "Mark which cited sites appear in more than one engine. Those are your outreach targets.", "Check the next six sites for your day 15 study."],
   save: "Your comparison table and the shared sources.",
   quiz: [
-    ["Which free tool shows sample phrases that an AI used to find your pages?", ["Bing Webmaster Tools", "Google Trends", "PageSpeed Insights", "Rich Results Test"], "It calls them grounding queries."],
+    ["Which free tool shows sample phrases that an AI used to find your pages?", ["Bing Webmaster Tools", "Google Trends, set to AI searches", "PageSpeed Insights field data", "The Rich Results Test"], "It calls them grounding queries."],
     ["What share of AI Overview citations also ranked in the top 10 in Ahrefs' newer data?", ["About 38%", "About 76%", "About 99%", "About 5%"], "It was about 76% in July 2025."],
-    ["How does Perplexity rank sources?", ["It isn't published", "By domain rating", "By llms.txt", "By ad spend"], "Say so honestly when a client asks."],
-    ["Google-Extended is disallowed. What is affected?", ["Grounding in the Gemini app, and training", "AI Overviews", "Normal Search ranking", "Google Maps"], "Search features have their own control."]
+    ["How does Perplexity rank sources?", ["It isn't published", "By each site's domain rating", "By the order in llms.txt", "By how much each site pays"], "Say so honestly when a client asks."],
+    ["Google-Extended is disallowed. What is affected?", ["Grounding in the Gemini app, and training", "Links in AI Overviews and in AI Mode", "Your ranking in normal Google Search", "Your business profile on Google Maps"], "Search features have their own control."]
   ],
   read: ["bingai", "ahtop10", "pplxbots", "bingwm"] },
 
@@ -93,19 +93,19 @@ List the results with their URLs. Don't open any page.</code></pre>
 <p>If you have versions for different languages or regions, use <code>hreflang</code> to tell Google which is which [[gintl]]. The rules that people break most often:</p>
 <ul>
 <li>Every version must list all the others, and itself.</li>
-<li>Use language codes with an optional region, such as <code>en-MY</code> or <code>ms</code>.</li>
+<li>Use language codes with an optional region, such as <code>en-GB</code> or <code>fr</code>.</li>
 <li>Have the translation checked by a fluent speaker.</li>
 </ul>
 <p>Don't make copies for each country if nothing differs. One English site can serve Ireland and the US. Add a separate page when prices, laws or examples differ.</p>`,
-  right: ["The complete profile", `A clinic lists its exact category, Saturday hours, prices from £40, 25 photos from this year, and replies to every review by name. Each field answers something that a person, or an AI answer, might ask.`],
+  right: ["The complete profile", `A clinic lists its exact category, Saturday hours, prices from £40, 25 photos from this year, and polite replies to every review that never confirm the person was a patient. Each field answers something that a person, or an AI answer, might ask.`],
   wrong: ["Keywords in the business name", `Renaming a profile "Smile Dental, Best Cheap Dentist Leeds Braces Implant" breaks Google's guidelines for business names [[ggbp]] and can lead to suspension.`],
-  tasks: ["Pick a local business. Score its profile: category, hours, services, photos, reviews, replies, website.", "Search its main service from your phone. Note who appears in the map results, and what they do better.", "Decide whether your site needs pages in a second language. Write down the evidence for and against.", "Check six more sites for your day 15 study. It takes about 15 minutes."],
+  tasks: ["Pick a local business. Score its profile: category, hours, services, photos, reviews, replies, website.", "Search its main service from your phone. Note who appears in the map results, and what they do better.", "Decide whether your site needs pages in a second language. Write down the evidence for and against.", "Check the next six sites for your day 15 study."],
   save: "The profile score, three improvements, and your second-language decision.",
   quiz: [
     ["Which local factor can't you improve with work?", ["Distance", "Relevance", "Prominence", "Review replies"], "The searcher's position is out of your hands."],
-    ["What does hreflang do?", ["Tells Google which language or region version to show", "Translates your page", "Raises rankings abroad", "Blocks foreign visitors"], "It is a pointer between versions."],
-    ["A client wants to give a free coffee for each review. What do you say?", ["Google forbids rewards for reviews", "It is fine if they are honest", "It is fine under US$5", "Only negative ones are banned"], "Ask everyone and offer nothing in return."],
-    ["Where do the Whitespark factors come from?", ["A survey of local search experts", "Google's internal data", "A randomized test", "Court records"], "It is useful opinion, and should be labelled that way."]
+    ["What does hreflang do?", ["Tells Google which language or region version to show", "Translates your page for visitors from other countries", "Raises your ranking in every country you list", "Stops visitors from other countries seeing the page"], "It is a pointer between versions."],
+    ["A client wants to give a free coffee for each review. What do you say?", ["Google forbids rewards for reviews", "It is fine if the reviews are honest", "It is fine if the gift is under US$5", "It is fine if every customer gets one"], "Ask everyone and offer nothing in return."],
+    ["Where do the Whitespark factors come from?", ["A survey of local search experts", "Data that Google shares with agencies", "A randomized test of local rankings", "Documents from a US court case"], "It is useful opinion, and should be labelled that way."]
   ],
   read: ["glocal", "gintl", "whitespark"] },
 
@@ -139,13 +139,13 @@ List the results with their URLs. Don't open any page.</code></pre>
 </ul>`,
   right: ["A form any visitor can finish", `A booking form with three labelled fields, a proper button and a clear confirmation works for a person in a hurry, a screen reader and an agent. It is one piece of work with three benefits.`],
   wrong: ["Betting on one checkout", `OpenAI launched Instant Checkout in September 2025. By March 2026 it said the first version lacked the flexibility it wanted, and moved its focus to product discovery [[techcrunch]]. It said shops could still offer checkout through apps inside ChatGPT. Wait for proof before you invest in a new channel.`],
-  tasks: ["Tab through a local shop's site using only the keyboard. Note where you get stuck. An agent often gets stuck there too.", "Open the Accessibility panel in Chrome DevTools on its main button. Check that it has a name and a role.", "Try to get an AI assistant with browsing to find the price and stock of one product on that site.", "Check six more sites for your day 15 study. It takes about 15 minutes."],
+  tasks: ["Tab through a local shop's site using only the keyboard. Note where you get stuck. An agent often gets stuck there too.", "Open the Accessibility panel in Chrome DevTools on its main button. Check that it has a name and a role.", "Try to get an AI assistant with browsing to find the price and stock of one product on that site.", "Check the next six sites for your day 15 study."],
   save: "Where you got stuck, and how you would fix it.",
   quiz: [
-    ["Which are the three ways agents read a site?", ["Screenshots, HTML and the accessibility tree", "Sitemaps, feeds and ads", "Cookies, logs and forms", "Titles, links and schema"], "That is how Google's web team describes it."],
-    ["Which change helps agents and disabled users alike?", ["Using a real button element with a clear name", "Adding llms.txt", "Hiding prices until login", "Adding hover-only menus"], "Both depend on correct semantics."],
-    ["What is WebMCP's status?", ["A proposed standard in an origin trial", "Required by Google", "Abandoned", "A paid plugin"], "It is worth watching, not worth selling yet."],
-    ["What lesson does Instant Checkout teach?", ["New AI channels can change direction within months", "AI shopping will never work", "Feeds don't matter", "Always build first"], "Keep your data clean and your bets small."]
+    ["Which are the three ways agents read a site?", ["Screenshots, HTML and the accessibility tree", "Sitemaps, product feeds and paid placements", "Cookies, server logs and contact forms", "Titles, backlinks and structured data"], "That is how Google's web team describes it."],
+    ["Which change helps agents and disabled users alike?", ["Using a real button element with a clear name", "Showing the menu only when a mouse moves over it", "Hiding the prices until a visitor has logged in", "Adding an llms.txt file that lists every page"], "Both depend on correct semantics."],
+    ["What is WebMCP's status?", ["A proposed standard in an origin trial", "A rule that Google requires for shops", "A paid plugin from the makers of Chrome", "An idea that browsers have dropped"], "It is worth watching, not worth selling yet."],
+    ["What lesson does Instant Checkout teach?", ["New AI channels can change direction within months", "AI shopping has failed and won't be tried again", "The first shops to build for a new channel always win", "Product feeds no longer matter for AI shopping"], "Keep your data clean and your bets small."]
   ],
   read: ["agentux", "ucp", "webmcp", "gecom"] },
 
@@ -170,13 +170,13 @@ List the results with their URLs. Don't open any page.</code></pre>
 <p>If you sell services to businesses, YouTube is usually the only one here that fits your buyers. Learn the others well enough to answer a question, then stop.</p>`,
   right: ["A title that states the result", `"I audited a dental website in 10 minutes. Here are the 5 problems." The viewer knows the topic, the length and the payoff. The video then has to deliver, because watch time is part of the measure.`],
   wrong: ["Copying keywords between stores", `Using rivals' app names in Apple's keyword field is on Apple's list of things not to do, and improper keywords are a common reason for rejection [[apple]].`],
-  tasks: ["Search one of your buyers' questions on YouTube. Note the title, length and age of the top five.", "Write three titles and the first 15 seconds of a script for your own video on it.", "Choose one app or Amazon product. Judge its listing with the three questions.", "Check six more sites for your day 15 study. It takes about 15 minutes."],
+  tasks: ["Search one of your buyers' questions on YouTube. Note the title, length and age of the top five.", "Write three titles and the first 15 seconds of a script for your own video on it.", "Choose one app or Amazon product. Judge its listing with the three questions.", "Check the next six sites for your day 15 study."],
   save: "Your best title and opening. Say whether you will record it.",
   quiz: [
     ["Which signal does YouTube name for search?", ["Watch time for that query", "Number of links to your site", "Video file size", "Channel age"], "Engagement for the query is one of the signals it describes."],
     ["How long is Apple's keyword field?", ["100 characters", "30 characters", "500 characters", "Unlimited"], "Separate terms with commas and don't repeat words from the title."],
-    ["What applies to every search box?", ["Match the query, win the click, satisfy the person", "Backlinks decide everything", "Longer descriptions win", "Schema is required"], "The signals differ, but the three questions stay the same."],
-    ["How should you speak about TikTok ranking factors?", ["As something to test, because official documentation is thin", "As proven facts", "As the same as Google's", "As irrelevant to everyone"], "Label it as a hypothesis."]
+    ["What applies to every search box?", ["Match the query, win the click, satisfy the person", "Collect backlinks, raise authority, publish more often", "Write the longest description that the box allows", "Add schema, so that the platform can read the page"], "The signals differ, but the three questions stay the same."],
+    ["How should you speak about TikTok ranking factors?", ["As something to test, because official documentation is thin", "As proven facts, because so many creators repeat them", "As the same as Google's, because both are search engines", "As irrelevant, because nobody searches for things on TikTok"], "Label it as a hypothesis."]
   ],
   read: ["yt", "apple", "amazon"] },
 
@@ -210,13 +210,13 @@ List the results with their URLs. Don't open any page.</code></pre>
 <p>Brand mentions hold steadier than citations, so Ahrefs suggests them as the better goal [[ahstable]].</p>`,
   right: ["Reporting with uncertainty", `"In December we were named in 14 of 40 answers. In November it was 9 of 40. That is encouraging, but with 40 answers it could still be luck. We will know more in January."`],
   wrong: ["Traffic as the only goal", `HubSpot's story cuts both ways. A report on traffic alone would have shown a disaster, with organic visits down about 80% from their peak. Yet its marketing chief says revenue grew nearly 20% in 2025 [[hubspot]].`],
-  tasks: ["Build a one-page monthly report template for a client, with no more than eight numbers.", "Fill it in with your own baseline from day 7.", "Add one sentence to each number that says what you would do if it fell.", "Check six more sites for your day 15 study. It takes about 15 minutes.", "Start tomorrow's check early: ask the first ten of your 20 prompts today and save the answers."],
+  tasks: ["Build a one-page monthly report template for a client, with no more than eight numbers.", "Fill it in with your own baseline from day 7.", "Add one sentence to each number that says what you would do if it fell.", "Check the next six sites for your day 15 study.", "Get ready for tomorrow's check: make a sheet with your 20 prompts and columns for engine, date, brands named, sites cited and whether you appear."],
   save: "The eight numbers you chose, and why.",
   quiz: [
-    ["Which sentence is honest?", ["We were named in 14 of 40 answers this month", "We rank second in ChatGPT", "We own AI search", "Our AI score is 87"], "It states the sample and can be checked."],
-    ["Where do AI Overview clicks appear?", ["Search Console's Generative AI performance report", "The AI Assistant channel in Google Analytics", "Nowhere", "PageSpeed Insights"], "Google Analytics keeps them out of the AI Assistant channel."],
-    ["Clicks fell 10% and enquiries rose 30%. What do you tell the client?", ["The work is paying off, and here is why clicks matter less", "The campaign failed", "Buy ads at once", "Hide the clicks"], "Enquiries sit closer to money."],
-    ["What is the difference between a mention and a citation?", ["A mention names you, a citation links to your page", "They are the same", "A citation is paid", "A mention needs schema"], "You can have either one without the other."]
+    ["Which sentence is honest?", ["We were named in 14 of 40 answers this month", "We rank second in ChatGPT for our main keyword", "We now own AI search in our part of the market", "Our AI visibility score rose from 71 to 87"], "It states the sample and can be checked."],
+    ["Where do AI Overview clicks appear?", ["Search Console's Generative AI performance report", "The AI Assistant channel report in Google Analytics", "Nowhere, because Google doesn't report them", "Bing Webmaster Tools' AI Performance report"], "Google Analytics keeps them out of the AI Assistant channel."],
+    ["Clicks fell 10% and enquiries rose 30%. What do you tell the client?", ["Enquiries matter more, but check the counts before you credit the work", "The campaign worked, because a 30% rise can't happen by chance", "The campaign failed, because fewer people reached the site", "Buy ads at once, so that the lost clicks come back during this month"], "Enquiries sit closer to money. But a 30% rise could be 10 to 13, which may be luck."],
+    ["What is the difference between a mention and a citation?", ["A mention names you, a citation links to your page", "A mention is unpaid, a citation has to be paid for", "A mention needs schema, a citation needs a link", "They are two words for the same thing"], "You can have either one without the other."]
   ],
   read: ["spark", "ahstable", "gachan", "gperf"] },
 
@@ -246,13 +246,13 @@ List the results with their URLs. Don't open any page.</code></pre>
 </ol>`,
   right: ["The matched schema test", `Ahrefs compared 1,885 pages that added schema with 4,000 similar pages that didn't, over the same months [[ahschema]]. The comparison group is what made the answer believable. It also published a result that many people didn't want.`],
   wrong: ["\"We changed 14 things and traffic went up\"", `Nobody can say which change helped, or whether any did. The next client gets all 14 again, at full price.`],
-  tasks: ["Run the 20-question check and save every answer.", "Write down how long it took, and what you would automate.", "Design one test for your site: prediction, change, comparison, measure and end date.", "Without notes, write the main point of two lessons from weeks 1 to 3. Then check them."],
-  save: "Your count (named in x of 20, for each engine), the minutes it took, and your test plan.",
+  tasks: ["Run the 20-question check and save every answer.", "Write down how long it took, and what you would automate.", "Design one test for your site: prediction, change, comparison, measure and end date.", "Without notes, write the main point of two lessons from weeks 1 to 3. Then check them.", "Start your test. Make the change on a page other than the one you published on day 21, and write down the date."],
+  save: "Your count for each engine, with prompts that name your brand counted separately, the minutes it took, and your test plan.",
   quiz: [
-    ["Why is a split test stronger than before and after?", ["Outside changes hit both halves equally", "It is faster", "Google prefers it", "It needs no measuring"], "The comparison group absorbs seasons and updates."],
+    ["Why is a split test stronger than before and after?", ["Outside changes hit both halves equally", "It gives an answer within a day or two", "Google gives tested pages a small boost", "It needs no measuring once it has started"], "The comparison group absorbs seasons and updates."],
     ["What must you decide before a test starts?", ["The measure and the end date", "The headline of the case study", "The price increase", "The number of links"], "Otherwise you will stop when the result looks good."],
     ["You edited a page and a citation came back the next day. What does it prove?", ["Nothing on its own", "The edit worked", "ChatGPT recrawled at once", "Your schema is right"], "About three quarters of lost citations return by themselves within 20 days."],
-    ["What is the business reason to time your AI check?", ["To know what the monthly service costs you to deliver", "To rank faster", "To please Google", "To shorten the report"], "Price and capacity depend on it."]
+    ["What is the business reason to time your AI check?", ["To know what the monthly service costs you to deliver", "To show the client how much faster AI is than a person", "To prove to Google that the check was done by a person", "To make the monthly report shorter for the client"], "Price and capacity depend on it."]
   ],
   read: ["gtest", "ahschema"] },
 
@@ -260,7 +260,7 @@ List the results with their URLs. Don't open any page.</code></pre>
   goal: "Hold an opinion about the future that you can defend, and say what would change your mind.",
   body: `
 <h2>Read the forecast page first</h2>
-<p>Open the <a href="/forecast/">Forecast</a> page. It lists predictions to the end of 2027. Each one has a probability, the evidence on both sides, and what would prove it wrong. The probabilities are my judgement from the evidence in this course. They aren't measured.</p>
+<p>Open the <a href="/forecast/">Forecast</a> page. It lists predictions to the end of 2027. Each one has a probability, the evidence on both sides, and what would prove it wrong. The probabilities are an AI's judgement (Claude) of the evidence in this course. They aren't measured.</p>
 <h2>The three forces behind it</h2>
 {{forces}}
 <ol>
@@ -276,16 +276,16 @@ List the results with their URLs. Don't open any page.</code></pre>
 <li>Keep the technical base clean, because every engine and agent depends on it.</li>
 </ul>
 <h2>How to forecast well</h2>
-<p>Give a date and a probability. Write what would prove you wrong. Then check back. Experts who never score their own predictions aren't forecasting. They are performing.</p>`,
+<p>Give a date and a probability. Write what would prove you wrong. Then check back. Be wary of experts who never score their own predictions.</p>`,
   right: ["A forecast with an exit", `Duane Forrester predicts that ranked results and AI answers will both keep running through 2027, with the ranked page kept mostly out of habit and for advertisers. He also states what would prove him wrong, and discloses that he sells measurement software in this field [[sej27]].`],
   wrong: ["\"SEO is dead\"", `It has been announced for over a decade. In November 2026 organic search still sent about 32 times as many visits as AI platforms [[seranking]]. What is dying is thin, generic content written only for clicks.`],
   tasks: ["Read the forecast page. Choose the two predictions you disagree with most.", "Write three forecasts of your own. Give each a date, a probability and what would prove you wrong.", "Write one paragraph for a client: \"What should my business do about AI search in 2027?\""],
   save: "Your three forecasts. Put a reminder in your calendar to score them in June 2027.",
   quiz: [
-    ["What makes a forecast useful?", ["A date, a probability and a way to be proven wrong", "Confidence", "A famous author", "A dramatic headline"], "You need to be able to score it."],
-    ["What did the UK regulator require of Google in June 2026?", ["A publisher opt-out from AI features, and clear credit", "Closing AI Overviews", "Paying every publisher", "Removing ads"], "It was a binding conduct requirement."],
-    ["Which asset holds up best in every scenario?", ["Original data and direct customer contact", "A large set of definition pages", "A high domain rating", "An llms.txt file"], "Engines can change, but these stay yours."],
-    ["What does AI Mode earning less per query suggest?", ["Google has a reason to add more ads there", "Google will close it", "Search revenue is shrinking", "Ads are banned in it"], "Alphabet says ads there are expanding to more countries."]
+    ["What makes a forecast useful?", ["A date, a probability and a way to be proven wrong", "Strong confidence, a bold headline and a famous name", "Wide agreement among the experts who sell the tools", "Careful wording that stays true whatever happens"], "You need to be able to score it."],
+    ["What did the UK regulator require of Google in June 2026?", ["A publisher opt-out from AI features, and clear credit", "To pay every publisher that appears in an AI answer", "To close AI Overviews in the UK until a court decides", "To remove adverts from every page with an AI answer"], "It was a binding conduct requirement."],
+    ["Which asset holds up best in every scenario?", ["Original data and direct customer contact", "A large set of pages that define common terms", "A high domain rating and many old backlinks", "An llms.txt file and complete schema"], "Engines can change, but these stay yours."],
+    ["What does AI Mode earning less per query suggest?", ["Google has a reason to add more ads there", "Google is likely to close it before the end of 2027", "Google's search revenue has started to shrink", "Google has decided to keep adverts out of it"], "Alphabet says ads there are expanding to more countries."]
   ],
   read: ["sej27", "rankability", "cma"] },
 
@@ -293,7 +293,7 @@ List the results with their URLs. Don't open any page.</code></pre>
   goal: "Show a stranger two things you made: a published study and a professional audit.",
   body: `
 <h2>Part one: publish a small study</h2>
-<p>Run the study you designed on day 15. Keep it small and careful. For example, check 30 to 50 websites in one trade and one place for five clear yes-or-no questions.</p>
+<p>Finish the study from day 15. You checked 36 sites on days 22 to 27, so today you count the results, write down the method and its limits, and publish.</p>
 {{study}}
 <p>Don't name or shame individual businesses. Report totals.</p>
 <h2>Part two: one complete audit</h2>
@@ -301,28 +301,28 @@ List the results with their URLs. Don't open any page.</code></pre>
 <ul><li>It found the right top problem.</li><li>Every finding has proof.</li><li>Each fix is specific enough to do tomorrow.</li><li>The owner would understand every word.</li><li>It says what you couldn't check.</li></ul>
 <p>Eight out of ten is a pass. This becomes your sample.</p>
 <h2>Part three: the exam</h2>
-<p>The quiz below has 12 questions from the whole course. Questions you missed in earlier lessons are added, with a few you got right. Your first attempt is the one that counts, and 80% is a pass. Passing shows that you remember the course. The study and the audit show that you can use it.</p>
+<p>The quiz below has 12 questions from the whole course. Questions you missed in earlier lessons are added, with a few you got right. Your first attempt is the one that counts, and 80% is a pass. The record page shows your best score, so write the first one in your notes. Passing shows that you remember the course. The study and the audit show that you can use it.</p>
 <h2>What you are now, honestly</h2>
-<p>After 30 days you can audit a small site, explain what you found, and spot weak claims. You haven't yet shown that you can raise a client's traffic or sales, which takes months and paying clients. You won't be the foremost expert either, because nobody becomes that by studying. The title comes from publishing original findings, getting results for clients, and being right in public over years.</p>
+<p>After 30 days you can audit a small site, explain what you found, and spot weak claims. You haven't yet shown that you can raise a client's traffic or sales, which takes months and paying clients. Becoming a recognized expert takes longer than a course. It comes from publishing original findings, getting results for clients, and being right in public over years.</p>
 {{path}}
-<p>Next, find your first paying client, then run a second study.</p>`,
+<p>Next, do this work for one business, then run a second study.</p>`,
   right: ["Two months of watching one field", `A field in ChatGPT's data named where each result came from. Peec AI collected it from 21 May to 21 July 2026 and published the finding that ChatGPT has its own search index [[peec]]. This course cites it. The study took one clear question and patience.`],
-  wrong: ["Another month of studying", `Your knowledge isn't what is stopping sales. If you finish this course and start a second one before you have spoken with ten prospects, you are hiding.`],
-  tasks: ["Publish the study on your own site.", "Finish the sample audit and remove anything private.", "Take the exam.", "Write down the three studies you will do next, with months.", "Contact five people who would find the study useful. Use your normal approval steps before you send.", "Ask one person who does SEO or web work, and one business owner, to score your audit with the same five points. Compare their scores with yours.", "Put days 45, 60 and 90 in your calendar. On each one, repeat the day 7 baseline and the 20 prompts, score your day 28 test, and write down what you got wrong."],
+  wrong: ["Another month of studying", `Starting a second course before you have used this one. Talk to ten business owners first, because their questions show you what to learn next.`],
+  tasks: ["Publish the study on your own site.", "Finish the sample audit and remove anything private.", "Take the exam.", "Write down the three studies you will do next, with months.", "Contact five people who would find the study useful. Check each message before you send it.", "Ask one person who does SEO or web work, and one business owner, to score your audit with the same five points. Compare their scores with yours. The scores can arrive later, so don't wait for them to finish the day.", "Put days 45, 60 and 90 in your calendar. On each one, repeat the day 7 baseline and the 20 prompts, score your day 28 test, and write down what you got wrong."],
   save: "Links to the study and the audit, and your next three studies.",
   quiz: [
     ["Which page can't appear in Google's AI answers?", ["One that isn't indexed", "One without schema", "One without llms.txt", "One with fewer than 1,000 words"], "Being indexed and eligible for a snippet is required."],
     ["Which bot must be allowed for ChatGPT search?", ["OAI-SearchBot", "GPTBot", "Google-Extended", "ClaudeBot"], "GPTBot is for training."],
-    ["What did a matched test find about adding schema?", ["No short-term rise in AI citations", "Citations doubled", "Pages were removed", "It only worked on YouTube"], "It still helps eligibility for rich results."],
+    ["What did a matched test find about adding schema?", ["No short-term rise in AI citations", "AI citations roughly doubled within a month", "AI citations rose, but only in ChatGPT", "Google removed many of the changed pages"], "It still helps eligibility for rich results."],
     ["A page is noindexed, slow and has a weak title. What do you fix first?", ["The noindex", "The speed", "The title", "All at once"], "Nothing else matters until it can be listed."],
-    ["What does relative change of 38% mean when clicks were 10 per 100?", ["About 6 per 100 remain", "Clicks are now 38 per 100", "Clicks fell to zero", "About 9.6 per 100 remain"], "10 minus 38% of 10 is 6.2."],
+    ["What does relative change of 38% mean if clicks were 10 per 100 searches and then fell?", ["About 6 per 100 remain", "Clicks are now 38 per 100", "Clicks fell to zero", "About 9.6 per 100 remain"], "10 minus 38% of 10 is 6.2."],
     ["Which content is a commodity?", ["10 tips for a better website", "What we learned from checking 50 clinic sites", "Our prices and why we charge them", "A video of an audit in progress"], "Anyone, or any AI, can write it."],
-    ["What is the best evidence that a change worked?", ["Similar unchanged pages didn't move, and yours did", "Traffic went up the same week", "The client is happy", "A tool score improved"], "The comparison rules out outside causes."],
-    ["Which claim can you defend in a sales call?", ["This removes a blocker that keeps you out of ChatGPT search", "You will rank first in ChatGPT", "Google approves our method", "Citations are guaranteed in 30 days"], "It is specific and true, and it promises nothing you don't control."],
-    ["Impressions are flat and clicks are down. What do you check first?", ["What changed on the results page", "Whether the site is indexed", "The robots.txt file", "The logo"], "You are still shown, but fewer people click."],
-    ["What is query fan-out?", ["One question split into several searches", "A page shown in several countries", "A type of link spam", "A speed metric"], "Pages win by matching one of the smaller searches."],
-    ["How should you report AI visibility?", ["Named in x of y answers, by engine and date", "As a rank from 1 to 10", "As one blended score", "As a screenshot of the best answer"], "It shows the sample and can be repeated."],
-    ["What turns a practitioner into a recognized expert?", ["Published original findings and client results over time", "More courses", "A certificate", "A larger tool budget"], "Other people have to be able to use and check your work."]
+    ["What is the best evidence that a change worked?", ["Similar unchanged pages didn't move, and yours did", "Traffic to the whole site went up in the week after it", "The client says that more people have been calling", "A tool's score for the page rose from 62 to 91"], "The comparison rules out outside causes."],
+    ["Which claim can you defend in a sales call?", ["This removes a blocker that keeps you out of ChatGPT search", "You will be the first name ChatGPT gives within a few weeks", "Google has approved the method that we use for this work", "Our clients are guaranteed a citation within 30 days"], "It is specific and true, and it promises nothing you don't control."],
+    ["Impressions are flat and clicks are down. The tracking is right and the site works. What do you check next?", ["What changed on the results page", "Whether Google has removed the site from its index", "Whether robots.txt is blocking the main pages", "Whether the tracking code is on every page"], "You are still shown, but fewer people click."],
+    ["What is query fan-out?", ["One question split into several searches", "One page shown to searchers in several countries", "One type of link spam that uses many sites", "One search sent to several rival engines"], "Pages win by matching one of the smaller searches."],
+    ["How should you report AI visibility?", ["Named in x of y answers, by engine and date", "As an average position from 1 to 10", "As one blended score for all engines together", "As a screenshot of the best answer this month"], "It shows the sample and can be repeated."],
+    ["What turns a practitioner into a recognized expert?", ["Published original findings and client results over time", "A respected certificate and every course in the field", "The largest paid tool budget among similar agencies", "Daily posts that share other people's latest findings"], "Other people have to be able to use and check your work."]
   ],
   read: ["gthird", "qrg", "learningseo", "ahacad"] }
 ];

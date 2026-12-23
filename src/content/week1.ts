@@ -30,8 +30,8 @@ export const week1: Lesson[] = [
   quiz: [
     ["Which statement matches Google's own guide?", ["Its AI features run on its core Search ranking systems", "AI features use a separate index that needs a special file", "AEO replaced SEO in 2026", "Pages need AI-only schema to be used"], "Google says its AI features are rooted in core Search ranking, so normal SEO work still applies."],
     ["About what share of visits came from AI platforms in the November 2026 study of 101,574 sites?", ["1.18%", "11.8%", "25%", "0.02%"], "It was 1.18%. The 0.02% figure was for 2024."],
-    ["A client asks for GEO. What is the best first question?", ["Which screens do you want to appear on, and for which questions?", "Do you have an llms.txt file?", "How many articles can we publish a week?", "Can we rename your SEO page?"], "The label matters less than the place and the question."],
-    ["Why do visits understate the influence of AI answers?", ["Many people read the answer and never click", "Analytics tools block AI traffic by law", "AI answers never contain links", "AI visits are counted twice"], "An answer can shape a decision without producing a visit."]
+    ["A client asks for GEO. What is the best first question?", ["Which screens do you want to appear on, and for which questions?", "Which AI tools have you already paid to be listed in, and since when?", "How many articles a week can we publish for you with AI?", "Do you already have an llms.txt file on your website?"], "The label matters less than the place and the question."],
+    ["Why do visits understate the influence of AI answers?", ["Many people read the answer and never click", "Analytics tools are not allowed to record AI traffic", "AI answers never contain links to the sites they use", "Every AI visit is counted twice in the reports"], "An answer can shape a decision without producing a visit."]
   ],
   read: ["gaiguide", "gstart", "roadmap"] },
 
@@ -56,13 +56,13 @@ export const week1: Lesson[] = [
 <p>Several times a year Google makes broad changes called core updates. They don't target single sites [[gcore]]. In 2026 Google released core updates in March, May, November and December, plus several spam updates [[gstatus]]. The dashboard lists the December one under 24 November, but that was only the advance notice. It was released on 2 December and finished on 18 December [[decupdate]]. Wait at least a week after an update ends before you judge its effect. Google has also announced a core update for January 2027, without giving a day [[gstatus]]. If it starts during your 30 days, use it as live practice on day 20.</p>`,
   right: ["Fix the step that is broken", `If Search Console says "Discovered, currently not indexed", the page was found but not fetched. You would look at internal links and server capacity. If it says "Crawled, currently not indexed", Google saw the page and chose not to keep it. You would look at duplication and usefulness.`],
   wrong: ["LinkedIn vanished for ten hours", `In May 2020 the main LinkedIn pages dropped out of Google for about ten hours. The cause wasn't confirmed. The likely one, by outside analysis, was a removal request in Search Console, which hides pages without deleting them from the index. That would explain why everything came back at once [[linkedin]]. Know what a button does to indexing before you press it.`],
-  tasks: ["Search Google for <code>site:</code> plus your own site's address. Note which pages appear.", "In Search Console, run URL Inspection on your home page. Note whether it is indexed, and which canonical Google picked. If Search Console isn't set up, set it up now with a free HTML tag.", "Pick any large website and find one page that isn't indexed. Guess which step it failed at.", "Verify your site in Bing Webmaster Tools, and add Google Analytics if you don't have it. Both need time to collect data before you use them on days 23 and 27."],
+  tasks: ["Search Google for <code>site:</code> plus your own site's address. Note which pages appear.", "In Search Console, run URL Inspection on your home page. Note whether it is indexed, and which canonical Google picked. If Search Console isn't set up, set it up now with a free HTML tag.", "Pick any large website and find one page that isn't indexed. Guess which step it failed at.", "Verify your site in Bing Webmaster Tools, and add Google Analytics if you don't have it. Both need time to collect data before you use them on days 7, 23 and 27."],
   save: "List your pages and the step each one has reached.",
   quiz: [
     ["Put these in the right order.", ["Discover, crawl, render, index, serve", "Crawl, discover, index, render, serve", "Index, crawl, render, serve, discover", "Render, crawl, index, discover, serve"], "A page must be known, fetched and rendered before it can be stored and shown."],
-    ["Search Console says \"Crawled, currently not indexed\". What does that tell you?", ["Google fetched the page and chose not to store it", "Google has never visited the page", "robots.txt blocked the page", "The page ranks on page two"], "Google saw it, so look at value and duplication before crawling."],
-    ["A blog says links are exactly 21% of Google's algorithm. What should you do?", ["Treat it as opinion, because Google doesn't publish weights", "Spend 21% of your budget on links", "Trust it if it comes from a big agency", "Check whether Bing uses 21% as well"], "No outside party has access to the weights."],
-    ["What does a core update target?", ["The systems as a whole, not specific sites", "Sites that use AI writing", "Only small sites", "Sites without schema"], "Google says core updates are broad and don't target particular sites or pages."]
+    ["Search Console says \"Crawled, currently not indexed\". What does that tell you?", ["Google fetched the page and chose not to store it", "Google knows the address but has never visited the page", "robots.txt stopped Google from reading the page", "The page is stored, but it ranks below the first page"], "Google saw it, so look at value and duplication before crawling."],
+    ["A blog says links are exactly 21% of Google's algorithm. What should you do?", ["Treat it as opinion, because Google doesn't publish weights", "Trust it if it comes from an agency that has run many tests", "Spend 21% of the budget on links until the number changes", "Check whether Bing uses the same share before you act"], "No outside party has access to the weights."],
+    ["What does a core update target?", ["The systems as a whole, not specific sites", "Sites that publish a lot of AI writing", "Small sites without a known brand", "Sites that Google has warned before"], "Google says core updates are broad and don't target particular sites or pages."]
   ],
   read: ["ghow", "grank", "gcore"] },
 
@@ -96,10 +96,10 @@ export const week1: Lesson[] = [
   tasks: ["Draw the question-to-answer path on paper without looking. Then compare it with the diagram.", "Ask ChatGPT a buying question with search turned on. Open the sources and write down the searches you think it ran.", "Write five searches an AI might run for: \"Is it worth paying for an SEO audit for a small clinic?\""],
   save: "Your five fan-out searches, and which of them your site could answer today.",
   quiz: [
-    ["What does grounding mean?", ["Looking up current information while answering", "Training a new model on your site", "Blocking AI crawlers", "Checking an answer by hand"], "Grounding happens after training, at the moment of the question."],
-    ["What is query fan-out?", ["One question becomes several smaller searches", "One search is shown to several users", "Your page is copied to several servers", "Ads are shown on several sites"], "The system writes its own searches, then combines what it finds."],
+    ["What does grounding mean?", ["Looking up current information while answering", "Training a new model on a website's pages", "Blocking crawlers from a page's content", "Checking a finished answer by hand"], "Grounding happens after training, at the moment of the question."],
+    ["What is query fan-out?", ["One question becomes several smaller searches", "One search is shown to several users at the same time", "Your page is copied to several servers around the world", "One advert is shown on several partner sites"], "The system writes its own searches, then combines what it finds."],
     ["A user searches for product code \"XR-2041-B\". Which method is most likely to find the exact match?", ["Lexical search", "Vector search only", "Chunking", "Training data"], "Exact words and codes are where word matching is strongest."],
-    ["Your page ranks third but isn't linked in the AI answer. Which explanation fits Google's description?", ["The display stage also weighs layout and a mix of sources", "Position three is never eligible", "You need an llms.txt file", "Google only links to ads"], "Ranking is the first of four stages, not the last."]
+    ["Your page ranks third but isn't linked in the AI answer. Which explanation fits Google's description?", ["The display stage also weighs layout and a mix of sources", "Only the top two results are ever eligible for a link", "The page is missing an llms.txt file that lists it for AI tools", "Google only links to sites that also buy adverts"], "Ranking is the first of four stages, not the last."]
   ],
   read: ["gattr", "ahfanout", "gcontrols"] },
 
@@ -113,6 +113,7 @@ export const week1: Lesson[] = [
 <li><b>Buy or act:</b> "book SEO audit". They are ready.</li>
 <li><b>Go:</b> "Search Console login". They want one known site.</li>
 </ul>
+<p>Most tools use other names: learn is informational, compare is commercial, buy is transactional and go is navigational. In the study below, a comparison means wording such as "X vs Y", which Seer counts as informational.</p>
 <p>The fastest way to read intent is to look at what already ranks. If all ten results are comparison lists, your sales page won't win that query. The results page shows you what Google believes people want.</p>
 <h2>Intent decides whether AI answers appear</h2>
 <p>Seer studied 53 brands and found AI Overviews on 36% of informational queries, 8% of commercial ones and 5% of transactional ones. Among the informational queries, comparisons such as "X vs Y" triggered them most, at 95.4% (267 of 280) [[seer]].</p>
@@ -132,10 +133,10 @@ export const week1: Lesson[] = [
   tasks: ["Pick ten queries your buyers might type. Label each one learn, compare, buy or go.", "Search each one. Note whether an AI Overview appears and what type of page ranks first.", "Cross out every query where your kind of page doesn't fit the results."],
   save: "Your ten queries in a list: query, intent, AI Overview yes or no, page type that wins.",
   quiz: [
-    ["All ten results for a query are comparison lists. You have a sales page. What is the smart move?", ["Create or get into a comparison, or pick another query", "Add the keyword to your sales page more often", "Buy links to the sales page", "Add FAQ schema to the sales page"], "The results show what searchers want. A sales page is the wrong type."],
-    ["Which study used a randomized experiment?", ["Agarwal and Sen", "Ahrefs", "Seer", "SE Ranking"], "Random assignment supports a cause-and-effect claim better than comparing two groups of keywords."],
-    ["In Seer's data, which wording triggered AI Overviews most?", ["Comparison queries", "Transactional queries", "Brand logins", "Local map queries"], "Among informational queries, comparisons triggered them 95.4% of the time."],
-    ["Which query is most likely to still produce a click?", ["\"book emergency plumber near me\"", "\"what does SEO stand for\"", "\"how many grams in an ounce\"", "\"capital of Peru\""], "The searcher must act somewhere. The others are answered on the page."]
+    ["All ten results for a query are comparison lists. You have a sales page. What is the smart move?", ["Create or get into a comparison, or pick another query", "Add the keyword to your sales page until it matches the results", "Buy links to the sales page so that it passes the lists", "Add FAQ schema so that the sales page looks like a list"], "The results show what searchers want. A sales page is the wrong type."],
+    ["Which study used a randomized experiment?", ["Agarwal and Sen", "Ahrefs, position one clicks", "Seer, 53 brands", "Pew, browsing panel"], "Random assignment supports a cause-and-effect claim better than comparing two groups of keywords."],
+    ["In Seer's data, which wording triggered AI Overviews most?", ["Wording such as X vs Y", "Wording such as buy or book", "The name of one known site", "Wording such as best or top"], "Among informational queries, comparisons triggered them 95.4% of the time."],
+    ["Which query is most likely to still produce a click?", ["\"book emergency plumber near me\"", "\"what does the abbreviation SEO stand for\"", "\"how many grams are there in one ounce\"", "\"capital city of Peru\""], "The searcher must act somewhere. The others are answered on the page."]
   ],
   read: ["pew", "seer", "rct"] },
 
@@ -167,13 +168,13 @@ export const week1: Lesson[] = [
 <p>People give AI tools longer requests with more context. There is no official public list of ChatGPT prompts with volumes, so any "prompt volume" number is a model. Write 20 prompts the way your buyer would speak. Include their business type, place and budget. You will reuse this set on day 28 to measure AI answers.</p>`,
   right: ["Answering the exact problem in the buyer's words", `Made-up example. A page titled "What does a website audit include, and what does it cost?" mirrors how a small business owner asks. It gives the price, a sample and the limits. Ahrefs found that pages ChatGPT cites tend to have titles closer in meaning to the question [[ahcited]].`],
   wrong: ["Targeting \"SEO\" because it has the most volume", `A new site can't win that word, and the person typing it might want a definition, a course or a job. High volume with unclear intent is the classic beginner trap.`],
-  tasks: ["Collect 30 questions from at least three of the sources above. Note where each came from.", "Score each one from 0 to 8 with the four checks.", "Write your 20-prompt set in natural language. Don't put your brand name in at least 15 of them.", "Find the gap: list ten questions that two competitors answer on their sites and you don't."],
-  save: "Your top 10 questions with scores, and the 20 prompts. You will need the prompts on day 28.",
+  tasks: ["Collect 30 questions from at least three of the sources above. Note where each came from.", "Score each one from 0 to 8 with the four checks.", "Write your 20-prompt set in natural language. Leave your brand name out of at least 15 of them.", "Find the gap: list ten questions that two competitors answer on their sites and you don't."],
+  save: "Your top 10 questions with scores, and the 20 prompts. You will use five of the prompts on day 7 and all 20 on day 28.",
   quiz: [
-    ["What is tool search volume good for?", ["Comparing keywords with each other", "Forecasting exact visits", "Proving intent to buy", "Measuring ChatGPT prompts"], "Volumes are modelled estimates."],
+    ["What is tool search volume good for?", ["Comparing keywords with each other", "Forecasting how many visits you will get", "Proving that people intend to buy", "Measuring how often people ask ChatGPT"], "Volumes are modelled estimates."],
     ["Which source usually shows buying problems most directly?", ["Conversations with prospects", "A list of high-volume keywords", "A competitor's meta tags", "Domain rating"], "Buyers say what they worry about, in their own words."],
-    ["Someone sells you a report of exact monthly ChatGPT prompt volumes. What is it?", ["A model or estimate, because no official list is public", "Official OpenAI data", "Search Console data", "A legal requirement"], "Ask how the figure was made before you rely on it."],
-    ["A question has zero reported volume, but every prospect asks it. What should you do?", ["Answer it on your site anyway", "Ignore it", "Wait for the volume to rise", "Only use it in ads"], "It helps sales, and tools often miss rare questions."]
+    ["Someone sells you a report of exact monthly ChatGPT prompt volumes. What is it?", ["A model or estimate, because no official list is public", "Official data that OpenAI shares with its partners each month", "Search Console data under another name", "A legal record that every AI company has to publish"], "Ask how the figure was made before you rely on it."],
+    ["A question has zero reported volume, but every prospect asks it. What should you do?", ["Answer it on your site anyway", "Ignore it until a tool shows volume", "Use it in ads, but keep it off the site", "Replace it with a similar busy keyword"], "It helps sales, and tools often miss rare questions."]
   ],
   read: ["ahkw", "trends", "learningseo"] },
 
@@ -208,10 +209,10 @@ export const week1: Lesson[] = [
   tasks: ["Find three SEO or GEO claims on LinkedIn, X or YouTube. Rate each with the four questions.", "Rewrite one of them so that it is accurate.", "Check your own site for any claim you couldn't defend. Fix the wording."],
   save: "Three claims, your rating, and the honest version of one.",
   quiz: [
-    ["Clicks fall from 10 per 100 searches to 6 per 100. Which description is right?", ["Down 40%, or 4 percentage points", "Down 40 percentage points", "Down 4%", "Down 60%"], "Relative change is 4 out of 10. The point change is 10 minus 6."],
+    ["Clicks fall from 10 per 100 searches to 6 per 100. Which description is right?", ["Down 40%, or 4 percentage points", "Down 40 percentage points, or 4%", "Down 4%, or 40 percentage points", "Down 60%, or 6 percentage points"], "Relative change is 4 out of 10. The point change is 10 minus 6."],
     ["53% of cited pages have schema. What does that prove about schema causing citations?", ["Nothing on its own", "Schema doubles citations", "Schema is required", "Schema harms citations"], "Good sites may simply be more likely to have it. The matched test found almost no change."],
-    ["Which is the strongest evidence that a tactic works?", ["A controlled test with a comparison group", "A vendor case study with one client", "A poll of experts", "A viral post with a screenshot"], "Only the test rules out that something else changed."],
-    ["The GEO paper's 40% figure applies to what?", ["The authors' own benchmark", "All ChatGPT answers", "Google AI Overviews", "Bing Copilot"], "A separate, smaller test on Perplexity gave up to 37%."]
+    ["Which is the strongest evidence that a tactic works?", ["A controlled test with a comparison group", "A detailed vendor case study with one happy client", "A poll in which most experts agree that it works", "A viral post with a screenshot of the traffic graph"], "Only the test rules out that something else changed."],
+    ["The GEO paper's 40% figure applies to what?", ["The authors' own benchmark", "Every answer that ChatGPT gives", "Google's AI Overviews in 2026", "Bing Copilot in the United States"], "A separate, smaller test on Perplexity gave up to 37%."]
   ],
   read: ["ahschema", "geo", "gthird"] },
 
@@ -229,7 +230,7 @@ export const week1: Lesson[] = [
 <tr><td>Clicks and impressions, last 28 days</td><td>Search Console, Performance report</td></tr>
 <tr><td>AI clicks and impressions</td><td>Search Console, Generative AI performance report. It covers AI Overviews and AI Mode, and leaves out the Gemini app [[gaiperf]].</td></tr>
 <tr><td>Visits from AI tools</td><td>Google Analytics, "AI Assistant" channel, if you have it installed [[gachan]]</td></tr>
-<tr><td>Speed</td><td>PageSpeed Insights [[psi]]</td></tr>
+<tr><td>Speed</td><td>PageSpeed Insights, the mobile performance score. Day 11 explains it. [[psi]]</td></tr>
 <tr><td>Named in AI answers</td><td>Run five of your 20 prompts by hand and count</td></tr>
 </tbody></table></div>
 <p>A new site will show zeros, and the Generative AI report may not appear at all yet [[gaiperf]]. That is a fine baseline. Write the zeros down.</p>
@@ -240,10 +241,10 @@ export const week1: Lesson[] = [
   tasks: ["Fill in the baseline table for your site.", "Run five prompts in two AI tools and save the answers.", "Explain the five review topics aloud, without notes."],
   save: "Your baseline numbers with today's date.",
   quiz: [
-    ["Which report shows clicks from Google's AI Overviews and AI Mode?", ["The Generative AI performance report in Search Console", "Google Trends", "PageSpeed Insights", "The robots.txt report"], "It covers both surfaces, but not the Gemini app."],
-    ["You were cited yesterday and not today. What is the best reading?", ["Normal variation until it lasts for several days", "You were penalized", "Your schema broke", "The AI company blocked you"], "Citations come and go daily. Look at several days."],
-    ["What does an \"AI Assistant\" channel visit in Google Analytics leave out?", ["AI Overviews and AI Mode", "ChatGPT", "Copilot", "Gemini"], "Google's definition excludes them, so they stay under organic search."],
-    ["What makes a baseline useful?", ["It is dated and can be repeated the same way", "It is as high as possible", "It uses a paid tool", "It covers every keyword"], "You need to run the same check later and compare."]
+    ["Which report shows clicks from Google's AI Overviews and AI Mode?", ["The Generative AI performance report in Search Console", "The acquisition report for organic search in Google Analytics", "The AI Assistant channel report in Google Analytics", "The interest over time chart in Google Trends"], "It covers both surfaces, but not the Gemini app."],
+    ["You were cited yesterday and not today. What is the best reading?", ["Normal variation until it lasts for several days", "A penalty for something you changed on the page", "A sign that your schema stopped working yesterday", "Proof that a competitor has replaced you for good"], "Citations come and go daily. Look at several days."],
+    ["What does an \"AI Assistant\" channel visit in Google Analytics leave out?", ["AI Overviews and AI Mode", "ChatGPT on a laptop", "Copilot and Gemini", "Perplexity and Claude"], "Google's definition excludes them, so they stay under organic search."],
+    ["What makes a baseline useful?", ["It is dated and can be repeated the same way", "It covers every keyword the business could ever want", "It is measured on your best day of the month", "It comes from a paid tool that clients recognize"], "You need to run the same check later and compare."]
   ],
   read: ["gscstart", "gaiperf", "ahstable"] }
 ];

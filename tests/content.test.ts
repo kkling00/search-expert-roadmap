@@ -24,6 +24,11 @@ test("30 complete lessons in order", () => {
   }
 });
 
+test("the right answer can't be guessed from its length", () => {
+  const all = LESSONS.flatMap((l) => l.quiz), longest = all.filter(([, o]) => o.slice(1).every((x) => x.length < o[0].length)).length;
+  assert(longest / all.length < 0.35, `longest in ${longest} of ${all.length}`);
+});
+
 test("saved ticks and answers keep pointing at the same item", () => {
   // Progress is stored by position. Add new tasks and questions at the end, and never reorder or remove one.
   const locked: Record<string, [string[], string[]]> = JSON.parse(readFileSync(new URL("locked.json", import.meta.url), "utf8"));

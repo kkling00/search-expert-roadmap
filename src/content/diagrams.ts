@@ -39,7 +39,7 @@ export const DIAGRAMS: Record<string, string> = {
     arr(95, 134, 170, 168) + arr(305, 134, 230, 168) + box(110, 170, 180, 34, "Best of both, re-ordered") + arr(200, 204, 200, 226) + txt(200, 243, "Shortlist for the answer", "b")),
     "Hybrid search. Clear wording helps the left side, and covering the topic properly helps the right."),
 
-  aiobyintent: bars([["Comparison", 95.4, "95.4%"], ["Informational", 36, "36%"], ["Commercial", 8, "8%"], ["Transactional", 5, "5%"]], 100,
+  aiobyintent: bars([["X vs Y wording", 95.4, "95.4%"], ["Informational", 36, "36%"], ["Commercial", 8, "8%"], ["Transactional", 5, "5%"]], 100,
     "How often an AI Overview appeared, by type of query. The first bar is a subset of the informational queries. Source: [[seer]]"),
 
   kwscore: cards([["Demand", "Do people ask it?"], ["Value", "Would they pay?"], ["Fit", "Do you know it first-hand?"], ["Chance", "Can you beat page one?"]], "Give each check 0, 1 or 2. Start with questions that score 6 or more.", "four"),
@@ -47,7 +47,7 @@ export const DIAGRAMS: Record<string, string> = {
   ladder: steps([["Official documentation", "The platform says it about itself"], ["Controlled test", "One change, with a comparison group"], ["Large study", "Shows patterns, not causes"], ["Case study", "One site, often picked because it worked"], ["Opinion", "May be right, but nobody checked"]],
     "Evidence ladder, strongest at the top. Say which step a claim stands on."),
 
-  baseline: flow([["Measure", "Write it down with the date"], ["Work", "Change something"], ["Measure again", "Same steps, same tools"], ["Compare", "Now you have proof", 1]], "Skip the first step and the last one can never happen."),
+  baseline: flow([["Measure", "Write it down with the date"], ["Work", "Change something"], ["Measure again", "Same steps, same tools"], ["Compare", "Now you can see what changed", 1]], "Skip the first step and the last one can never happen."),
 
   bots: cards([["Search bot", "Builds the index that answers use. Block it and that product can't use your pages."], ["Training bot", "Collects text to teach models. Blocking it is the owner's choice."], ["User bot", "Fetches one page because a person asked. It may ignore robots.txt."]], "Ask \"which job?\" before you block anything."),
 
@@ -61,7 +61,7 @@ export const DIAGRAMS: Record<string, string> = {
 
   jsrender: fig(svg(225, "The same page as raw HTML with no content, and after JavaScript with content",
     txt(95, 18, "Raw HTML", "b") + box(10, 28, 170, 130, "", "") + txt(95, 85, "&lt;div id=\"root\"&gt;", "c") + txt(95, 103, "&lt;/div&gt;", "c") +
-    txt(305, 18, "After JavaScript", "b") + box(220, 28, 170, 130, "", "") + txt(305, 58, "SEO audit, US$99", "b") + txt(305, 82, "Delivered in 3 days") + txt(305, 104, "Sample report") + txt(305, 126, "Questions") +
+    txt(305, 18, "After JavaScript", "b") + box(220, 28, 170, 130, "", "") + txt(305, 58, "SEO audit, US$120", "b") + txt(305, 82, "Delivered in 5 days") + txt(305, 104, "Sample report") + txt(305, 126, "Questions") +
     arr(182, 93, 217, 93) + txt(95, 180, "What many AI bots see", "s") + txt(305, 180, "What people and", "s") + txt(305, 196, "Google see", "s")),
     "If the price isn't in the raw HTML, some engines will never know it."),
 
@@ -83,7 +83,7 @@ export const DIAGRAMS: Record<string, string> = {
     "When every source agrees, an engine can be confident they all describe one thing."),
 
   triage: steps([["Can it be reached?", "Status codes, robots.txt, firewall"], ["Can it be indexed?", "noindex, canonical, raw HTML"], ["Does it answer a buyer's question?", "Intent, content, title"], ["Can people and bots find their way?", "Links, structure, sitemap"], ["Is it pleasant to use?", "Speed, mobile, layout"]],
-    "Audit from the top down. Stop at the first level that fails, and fix it before you polish the next."),
+    "Check every level, then fix from the top down."),
 
   infogain: fig(svg(220, "What everyone already says, and the part only you can add",
     `<circle class="bx" cx="155" cy="105" r="92"/><circle class="hlc" cx="268" cy="105" r="72"/>` +

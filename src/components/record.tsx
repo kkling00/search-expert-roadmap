@@ -67,6 +67,7 @@ export function Saving({ outline }: { outline: Outline[] }) {
         <>
           <p className="mt-3 max-w-[62ch]">A browser can lose its data. Safari deletes it after seven days of browsing without a visit to this site. Connect a private GitHub repository once, and every change is also saved there with its full history. It also lets you carry on from another device.</p>
           <ol className="mt-4 max-w-[62ch] list-decimal space-y-2 pl-5">
+            <li><a className="link" href="https://github.com/new" target="_blank" rel="noopener">Create a private repository</a> on GitHub, for example search-roadmap-progress. Skip this if you already have one.</li>
             <li><a className="link" href={tokenPage} target="_blank" rel="noopener">Open the GitHub token page</a>. The name, the 90 days and the permission are already filled in.</li>
             <li>Under “Repository access”, choose “Only select repositories” and pick your private progress repository.</li>
             <li>Check that “Contents” says “Read and write”, then generate the token and copy it.</li>

@@ -4,7 +4,7 @@ export const week3: Lesson[] = [
 { id: "d15", week: 3, title: "Content that earns its place", covers: "E-E-A-T; information gain; primary data and visuals; AI content tools",
   goal: "Look at a draft and say what it adds that the top five results don't have.",
   body: `
-<h2>The bar has moved</h2>
+<h2>Average content is easy to copy</h2>
 <p>An AI can write an average article in seconds, so an average article is worth close to nothing. Google's AI guide says unique, valuable content that isn't a commodity is likely to matter most [[gaiguide]].</p>
 {{infogain}}
 <h2>Commodity or not?</h2>
@@ -24,13 +24,13 @@ export const week3: Lesson[] = [
 <p>A safe way to work: you supply the facts, the experience and the opinion. AI helps with outline, wording and checks. You verify every claim. Then you put your name on it.</p>`,
   right: ["Publishing your own data", `Ahrefs, SparkToro and Seer are quoted in this course because they ran studies. One original dataset can earn mentions for years. A small version works too, such as "I checked 50 dental sites in Yorkshire. Here is what I found."`],
   wrong: ["The \"SEO heist\"", `In November 2023, a marketer boasted of copying a competitor's sitemap and using AI to publish about 1,800 articles. By Ahrefs' estimate, traffic passed 610,000 visits a week in early October, then fell to about 190,000 by mid-December. Google declined to comment [[heist]]. Ahrefs later put the loss down to a manual penalty [[ahlosers]].`],
-  tasks: ["Take your top question from day 5. Read the top five results and list what they all say.", "Write down three things you can add that none of them has.", "Design a small study you could do in one day with public information. Write the question, the sample and the method."],
-  save: "Your three additions and your study design. You will run the study on day 30.",
+  tasks: ["Take your top question from day 5. Read the top five results and list what they all say.", "Write down three things you can add that none of them has.", "Design a small study you can do with public information. Write one question, the rule that picks your sites, and five yes-or-no checks. Report totals only, and don't name businesses.", "Make a sheet with 36 sites picked by your rule, and one column for each check. Try the checks on two sites, and reword any check that is unclear."],
+  save: "Your three additions and your study design. You will check six sites a day from day 22 to day 27, and publish on day 30.",
   quiz: [
-    ["Which piece is hardest for a competitor or an AI to copy?", ["Results from 50 sites you checked yourself", "10 SEO tips for beginners", "What is a sitemap?", "A summary of Google's guide"], "It rests on work that only you did."],
-    ["Does Google have an E-E-A-T score for your page?", ["No, it is a concept, not a score", "Yes, from 0 to 100", "Yes, in Search Console", "Only for health sites"], "Raters use it to judge results, and they don't set rankings."],
-    ["What makes AI-written content break Google's policy?", ["Making many low-value pages mainly to manipulate rankings", "Any use of AI", "Not adding an AI label", "Using a free tool"], "The purpose and the value matter, not the tool."],
-    ["What is the best role for AI in your writing?", ["Shaping and checking facts and experience that you supply", "Inventing examples", "Publishing daily without review", "Rewriting competitors' pages"], "You stay responsible for what is true."]
+    ["Which piece is hardest for a competitor or an AI to copy?", ["Results from 50 sites you checked yourself", "A long guide that covers every beginner SEO question", "A clear summary of Google's own advice on content", "A list of ten tips with good illustrations"], "It rests on work that only you did."],
+    ["Does Google have an E-E-A-T score for your page?", ["No, it is a concept, not a score", "Yes, from 0 to 100, but Google hides it", "Yes, but only for health and money pages", "Yes, it is shown in Search Console"], "Raters use it to judge results, and they don't set rankings."],
+    ["What makes AI-written content break Google's policy?", ["Making many low-value pages mainly to manipulate rankings", "Using AI for any sentence that appears on a public page", "Publishing AI text without a label that tells the readers", "Using a free AI tool when a paid one would write better"], "The purpose and the value matter, not the tool."],
+    ["What is the best role for AI in your writing?", ["Shaping and checking facts and experience that you supply", "Inventing realistic examples where you have none of your own", "Publishing a new article every day without needing a review", "Rewriting competitors' best pages so that they look new"], "You stay responsible for what is true."]
   ],
   read: ["ghelpful", "ggenai", "heist"] },
 
@@ -58,16 +58,16 @@ export const week3: Lesson[] = [
 </tbody></table></div>
 <p>You can satisfy both. Clear headings, a direct answer, tables where they help and honest dates are simply good writing.</p>
 <h2>Make passages stand alone</h2>
-<p>A passage may be read without the rest of the page. Name the subject instead of writing "it". "A BrightSite audit costs US$99 and takes three days" survives being quoted. "It costs that much and is quick" doesn't.</p>`,
+<p>A passage may be read without the rest of the page. Name the subject instead of writing "it". "A BrightSite audit costs US$120 and takes five days" survives being quoted. "It costs that much and is quick" doesn't.</p>`,
   right: ["One passage that settles the question", `<p>Question: "Can you bring food back to your room on a cruise?"</p><p>Good passage: "On most cruise lines you can bring food back to your room, though policies vary." This is the example Ahrefs used to define a clear answer [[ahcited]].</p>`],
   wrong: ["The slow windup", `"In today's fast-moving digital world, businesses of all sizes are wondering about SEO audits..." Three paragraphs later there is still no price. Readers leave, whatever the machines do.`],
   tasks: ["Write an answer page for your top buyer question. Use the layout above.", "Highlight the one passage that would answer the question if quoted alone.", "Ask someone who isn't in marketing to find the answer. Time them."],
   save: "The standalone passage, and how long your tester took.",
   quiz: [
-    ["Which feature separated cited from skipped pages most in the ChatGPT comparison?", ["Containing a clear answer to the question", "Putting the answer in the first line", "Having FAQ schema", "Having an llms.txt file"], "54% against 22%. Placement showed no difference."],
-    ["Which passage survives being quoted alone?", ["A BrightSite audit costs US$99 and takes three days.", "It costs less than you think.", "This is why we do it that way.", "As mentioned above, it depends."], "It names the subject and gives the fact."],
-    ["Is it right to change the date on an unchanged page to look fresh?", ["No, Google advises against it without a substantial update", "Yes, monthly", "Yes, but only for Bing", "Only for blog posts"], "Update the facts first, then the date."],
-    ["How do you handle the different advice from Google and Bing?", ["Write clearly structured pages, which suit both", "Build two sites", "Ignore Bing", "Ignore Google"], "Nothing Microsoft suggests here breaks Google's guidance."]
+    ["Which feature separated cited from skipped pages most in the ChatGPT comparison?", ["Containing a clear answer to the question", "Putting the answer in the very first line", "Having FAQ schema that repeats the answer", "Being listed in the site's llms.txt file"], "54% against 22%. Placement showed no difference."],
+    ["Which passage survives being quoted alone?", ["A BrightSite audit costs US$120 and takes five days.", "It costs far less than you would think, and it doesn't take long.", "This is why we do it that way, and our clients agree with it.", "As mentioned above, it depends."], "It names the subject and gives the fact."],
+    ["Is it right to change the date on an unchanged page to look fresh?", ["No, Google advises against it without a substantial update", "Yes, once a month, because fresh dates raise rankings", "Yes, but only for Bing, which asks for new dates", "Yes, as long as the page is still correct"], "Update the facts first, then the date."],
+    ["How do you handle the different advice from Google and Bing?", ["Write clearly structured pages, which suit both", "Build one version of the site for each of them", "Follow Google and ignore Bing, which is too small", "Follow Bing and ignore Google, which is less clear"], "Nothing Microsoft suggests here breaks Google's guidance."]
   ],
   read: ["ahcited", "ahbluf", "bingguide"] },
 
@@ -95,10 +95,10 @@ export const week3: Lesson[] = [
   tasks: ["Plan one cluster for your site: a main page and five supporting questions from your day 5 list.", "Take a site with a blog. Sort ten posts into keep, update, merge and delete, with a reason for each.", "Add links between your own related pages."],
   save: "Your cluster plan, and the ten decisions.",
   quiz: [
-    ["Two posts target the same question and swap places in Search Console. What is a sensible fix?", ["Merge them and redirect the weaker one", "Publish a third", "Add more keywords to both", "Block both"], "One strong page is easier to rank and to maintain."],
-    ["What makes programmatic pages acceptable?", ["Each page has its own useful data and purpose", "There are fewer than 100 of them", "They use schema", "They are written by hand"], "Value per page is the test."],
+    ["Two posts target the same question and swap places in Search Console. What is a sensible fix?", ["Merge them and redirect the weaker one", "Add more keywords to both, so that each one is stronger", "Publish a third post that links to both of them", "Block both and start again with a new address"], "One strong page is easier to rank and to maintain."],
+    ["What makes programmatic pages acceptable?", ["Each page has its own useful data and purpose", "There are fewer than 100 of them on the site", "Each page has valid schema and a unique title", "Each page was written by hand, without a template"], "Value per page is the test."],
     ["50 pages differ only by town name. Which policy is at risk?", ["Doorway abuse", "Cloaking", "Hidden text", "Expired domain abuse"], "They exist to catch similar searches and lead to the same thing."],
-    ["You published a page last week and ChatGPT doesn't cite it. What do you conclude?", ["Nothing yet, because it often takes months", "The page failed", "You are blocked", "The title is wrong"], "The median wait for cited pages was 76 days, and most pages were never cited."]
+    ["You published a page last week and ChatGPT doesn't cite it. What do you conclude?", ["Nothing yet, because it often takes months", "The page has failed, so rewrite it from the start", "ChatGPT's crawler has been blocked by your host", "The title is wrong, because titles decide citations"], "The median wait for cited pages was 76 days, and most pages were never cited."]
   ],
   read: ["zapier", "gspam", "gdrop"] },
 
@@ -112,7 +112,7 @@ export const week3: Lesson[] = [
 <h2>Honest ways to earn links</h2>
 <ol>
 <li><b>Original data.</b> Publish something people need to cite.</li>
-<li><b>Useful free tools.</b> You are a developer, so this is cheap for you.</li>
+<li><b>Useful free tools.</b> A small calculator or checker costs little if you can code.</li>
 <li><b>Expert comment.</b> Answer journalists' requests with specific, quotable help.</li>
 <li><b>Partners and suppliers.</b> Ask those who already know you.</li>
 <li><b>Fixing broken links.</b> Tell a site owner about a dead link and offer your page if it fits.</li>
@@ -130,8 +130,8 @@ export const week3: Lesson[] = [
   quiz: [
     ["You pay a blog for a post with a link. What should the link carry?", ["rel=\"sponsored\"", "Nothing", "rel=\"canonical\"", "A keyword-rich anchor"], "Paid links must be marked so that they don't pass ranking value."],
     ["What is Domain Rating?", ["A score made by Ahrefs", "A Google ranking factor", "A Bing requirement", "A legal rating"], "Google doesn't use it."],
-    ["Which link is worth most to a Leeds dental clinic?", ["A local news story about its free check-up day", "A paid list on an unrelated foreign blog", "100 directory links from an automated tool", "A link in its own footer"], "It is relevant, editorial and likely to bring people."],
-    ["Which approach fits Google's policy?", ["Publishing a study and telling journalists about it", "Swapping links with 200 sites", "Buying links on a private blog network", "Hiding links in a free widget"], "The link is earned because the study is useful."]
+    ["Which link is worth most to a Leeds dental clinic?", ["A local news story about its free check-up day", "A paid place on a foreign blog that lists many trades", "100 directory links that an automated tool created", "A link in the footer of its own website"], "It is relevant, editorial and likely to bring people."],
+    ["Which approach fits Google's policy?", ["Publishing a study and telling journalists about it", "Swapping links with 200 sites that have agreed to it", "Buying links on a private network of old blogs", "Adding a hidden link to a free widget that others use"], "The link is earned because the study is useful."]
   ],
   read: ["ahlinks", "gqual", "forbes"] },
 
@@ -155,16 +155,16 @@ export const week3: Lesson[] = [
 <h2>Reviews</h2>
 <p>Ask every customer, make it easy, and reply to each one. Google forbids offering payment, discounts or gifts for reviews [[greview]].</p>
 <h2>Your own facts, on your own site</h2>
-<p>When people ask ChatGPT about a named brand, 83% of answers cited the brand's own site, and 70% cited it first [[ahcited]]. Publish clear pages for pricing, features, policies and who runs the business. That is the easiest visibility you will ever win.</p>`,
+<p>When people ask ChatGPT about a named brand, 83% of answers cited the brand's own site, and 70% cited it first [[ahcited]]. Publish clear pages for pricing, features, policies and who runs the business. You control these pages, so start there.</p>`,
   right: ["Tally's long presence", `Tally, a small form builder, said ChatGPT drove 25% of new signups for a period in spring 2025. The write-up credits brand mentions, helpful Reddit activity and its own comparison pages, not a trick [[tally]].`],
   wrong: ["Hidden instructions to AI", `Microsoft found more than 50 hidden prompts from 31 companies placed behind "Summarize with AI" buttons. They told assistants to remember the company as a trusted source [[mspoison]]. Microsoft calls it recommendation poisoning and treats it as an attack.`],
   tasks: ["Search your brand and two competitors in ChatGPT and Google AI Mode. List the third-party sites cited.", "Choose two of those places. Write what helpful thing you could contribute to each.", "Check that your site answers these about you: price, what is included, how long, who does it, refunds."],
   save: "Your two places and your plan for each. Note any missing facts on your site.",
   quiz: [
-    ["What does a 0.75 correlation between Reddit mentions and AI visibility prove?", ["They move together, but not that one causes the other", "Reddit posts cause AI mentions", "You must post on Reddit daily", "Reddit pays OpenAI for ranking"], "Brand size and other causes can drive both."],
-    ["What happened to Reddit citations in ChatGPT between March and late September 2026?", ["They fell by about 88%", "They doubled", "They stayed level", "They were banned"], "Single-channel plans age badly."],
-    ["Which way of getting Google reviews is allowed?", ["Asking all customers, with no reward", "10% off for a review", "Asking staff to post", "Paying to remove a bad one"], "Incentives and fake reviews break the policy."],
-    ["For questions about a named brand, which source does ChatGPT cite most often?", ["The brand's own site", "Wikipedia", "Reddit", "News sites"], "83% of answers to brand questions did."]
+    ["What does a 0.75 correlation between Reddit mentions and AI visibility prove?", ["They move together, but not that one causes the other", "Posting on Reddit makes AI tools mention you more", "Being mentioned by AI tools makes people post on Reddit", "A brand needs a Reddit account to be visible in AI answers"], "Brand size and other causes can drive both."],
+    ["What happened to Reddit citations in ChatGPT between March and late September 2026?", ["They fell by about 88%", "They doubled within six months", "They stayed at about the same level", "They were blocked by a court order"], "Single-channel plans age badly."],
+    ["Which way of getting Google reviews is allowed?", ["Asking all customers, with no reward", "10% off the next visit for any honest review", "Asking staff and their families to post", "Asking only the customers who seemed happy"], "Incentives and fake reviews break the policy."],
+    ["For questions about a named brand, which source does ChatGPT cite most often?", ["The brand's own site", "Wikipedia, if it has a page", "Reddit threads about the brand", "News stories about the brand"], "83% of answers to brand questions did."]
   ],
   read: ["ahmention", "greview", "mspoison"] },
 
@@ -195,10 +195,10 @@ export const week3: Lesson[] = [
   tasks: ["Open the Search Status Dashboard and list every 2026 core and spam update. Open each entry and use its release date, because the list can show the day it was announced.", "Practise the drop diagnosis on this case: clicks down 40% since 2 December, impressions flat, positions flat. Write your conclusion.", "Write a redirect map for an imaginary move of five of your pages to a new domain."],
   save: "Your diagnosis of the practice case, and the redirect map.",
   quiz: [
-    ["Clicks fall 40% while impressions and positions stay flat. What is the most likely area to check?", ["The results page changed, for example an AI Overview now appears", "The site was removed from the index", "A manual action", "robots.txt blocks the site"], "You are still shown in the same place, but fewer people click."],
-    ["How long should you wait after a core update ends before judging it?", ["At least one full week", "One hour", "One day", "One year"], "That is Google's advice, and then you compare matching weeks."],
+    ["Clicks fall 40% while impressions and positions stay flat. What is the most likely area to check?", ["The results page changed, for example an AI Overview now appears", "The site was removed from the index, so nobody can find it", "A manual action, which lowers clicks but keeps the position", "robots.txt now blocks the pages that used to get the clicks"], "You are still shown in the same place, but fewer people click."],
+    ["How long should you wait after a core update ends before judging it?", ["At least one full week", "One day, once the dashboard says it is over", "One hour, because results are live", "One full year of data"], "That is Google's advice, and then you compare matching weeks."],
     ["Where would you see a manual action?", ["In Search Console", "In Google Analytics", "In PageSpeed Insights", "Nowhere"], "It has its own report."],
-    ["What is the right redirect plan for a site move?", ["Each old page to its matching new page, permanently", "Everything to the new home page", "Temporary redirects for a week", "No redirects, only a sitemap"], "Matching pages keep the relevance and the visitors."]
+    ["What is the right redirect plan for a site move?", ["Each old page to its matching new page, permanently", "Every old page to the new home page, permanently", "Each old page to its new page, for one week only", "No redirects, because a new sitemap is enough"], "Matching pages keep the relevance and the visitors."]
   ],
   read: ["gcore", "gspam", "gstatus", "ppcland"] },
 
@@ -220,13 +220,13 @@ export const week3: Lesson[] = [
 <p>Then leave it alone for two weeks. Changing it daily teaches you nothing.</p>`,
   right: ["Improving a page beats adding another", `Brian Dean of Backlinko took an old post on "white hat SEO", improved it and published it again. He reports 260.7% more organic visits to that page two weeks later, and a move from position 7 to 4 [[relaunch]]. It is one page, measured by its author over a short time, so use it as an idea to test.`],
   wrong: ["Waiting for perfect", `A page in a drafts folder can't be indexed, linked or improved from data. Publish when it is correct and useful.`],
-  tasks: ["Finish and publish the page.", "Do the five steps after publishing.", "Explain to someone, in two minutes, how a page earns trust.", "Write down three questions that prospects or customers have asked you, and answer one of them on your site.", "Without notes, write the main point of two lessons from weeks 1 and 2. Then check them."],
+  tasks: ["Finish and publish the page.", "Do the five steps after publishing.", "Explain to someone, in two minutes, how a page earns trust.", "Write down three questions that prospects or customers have asked you, and answer one of them on your site. If nobody has asked yet, take three from your day 5 list.", "Without notes, write the main point of two lessons from weeks 1 and 2. Then check them."],
   save: "The address of the page, the date, and the question it answers.",
   quiz: [
-    ["What does IndexNow do?", ["Tells participating search engines that a page changed", "Guarantees indexing in Google", "Creates a sitemap", "Speeds up your server"], "It is a notification, not a guarantee."],
-    ["Why leave a new page alone for two weeks?", ["So that you can see what it does before you change it", "Google forbids edits", "It is still in draft", "Edits remove links"], "Constant edits make it impossible to learn what worked."],
-    ["Which sentence is most likely to be cited?", ["Of 30 clinics I checked in December 2026, 19 hid their hours in an image", "Many clinics could do better", "Opening hours are important", "We are passionate about websites"], "It is specific, dated and original."],
-    ["What makes a page better than the current top result?", ["It adds something the reader needs that the others lack", "It is longer", "It has more keywords", "It has more images"], "Length isn't value."]
+    ["What does IndexNow do?", ["Tells participating search engines that a page changed", "Guarantees that Google indexes a page within a day", "Tells AI companies which pages they may train on", "Creates a sitemap and keeps it up to date"], "It is a notification, not a guarantee."],
+    ["Why leave a new page alone for two weeks?", ["So that you can see what it does before you change it", "Because Google ignores a page that is edited in its first weeks", "Because each edit removes the links you have earned", "Because the page stays a draft until Google has read it"], "Constant edits make it impossible to learn what worked."],
+    ["Which sentence is most likely to be cited?", ["Of 30 clinics I checked in December 2026, 19 hid their hours in an image", "Many of the clinics that I looked at could do much better with their websites", "Opening hours are one of the most important things on any clinic's website", "We are passionate about helping clinics with beautiful, modern websites"], "It is specific, dated and original."],
+    ["What makes a page better than the current top result?", ["It adds something the reader needs that the others lack", "It is longer and covers every related question you can find", "It uses the main keyword more often than the others", "It has more images, and they load faster"], "Length isn't value."]
   ],
   read: ["ghelpful", "indexnow"] }
 ];

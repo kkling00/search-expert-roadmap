@@ -40,7 +40,7 @@ export function RouteMap({ stops, weeks }: { stops: Stop[]; weeks: string[] }) {
 
       <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-second">
         <p className="font-medium text-ink tabular-nums">{done} of {TOTAL} days done</p>
-        <p>About two hours on most days: 30 minutes on the lesson, 30 on reading, 50 on practice and 10 on the quiz. Days 14, 21, 28 and 30 need about half a day.</p>
+        <p>About two hours on most days: 30 minutes on the lesson, 30 on reading, 50 on practice and 10 on the quiz. Allow about four hours on days 5 and 16, half a day or more on days 14, 21 and 28, and a full day for day 30. You can split any of them over two days.</p>
       </div>
 
       <ol className="map mt-8" aria-label="The 30 days, in five parts">
