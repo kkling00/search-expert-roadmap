@@ -51,7 +51,7 @@ test("each failure is named, and never damages either copy", async () => {
   const a = new Device().set("d01/note", "keep me");
   await fails(a.sync({ ...cfg, token: "old" }), "token");
   await fails(a.sync({ ...cfg, repo: "me/other" }), "repo");
-  state.private = false; await fails(checkRepo(cfg), "public"); state.private = true;
+  state.private = false; await fails(checkRepo(cfg), "public"); await fails(a.sync(), "public"); state.private = true;
   state.canWrite = false; await fails(a.sync(), "write"); state.canWrite = true;
   state.down = 429; await fails(a.sync(), "limit"); state.down = 503; await fails(a.sync(), "offline"); state.down = 0;
   state.file = { content: Buffer.from("oops").toString("base64"), sha: "x" }; await fails(a.sync(), "data"); assert.equal(text(), "oops");

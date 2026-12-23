@@ -202,7 +202,7 @@ export const week3: Lesson[] = [
   read: ["gcore", "gspam", "gstatus", "ppcland"] },
 
 { id: "d21", week: 3, review: true, title: "Review 3: publish something worth citing", covers: "Review of days 15 to 20",
-  goal: "Have one new page live that is better than the current top result for its question.",
+  goal: "Publish a page that is better than the current top result for its question.",
   body: `
 <h2>Today you ship</h2>
 <p>You have a question, three things only you can add, and a page draft from day 16. Finish it and publish it on your own site.</p>

@@ -32,7 +32,7 @@ export function Saving({ outline }: { outline: Outline[] }) {
   const { loaded, rec, view, status, repo } = useRecord();
   const [message, setMessage] = useState(""), [busy, setBusy] = useState(false);
   const file = useRef<HTMLInputElement>(null);
-  const owner = typeof location !== "undefined" && location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "";
+  const owner = loaded && location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "";
   const tokenPage = `https://github.com/settings/personal-access-tokens/new?name=Search+roadmap+progress&description=Saves+my+course+progress&expires_in=90&contents=write${owner ? `&target_name=${owner}` : ""}`;
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -55,24 +55,25 @@ export function Saving({ outline }: { outline: Outline[] }) {
 
   return (
     <>
-      <p className="text-second">{status.text}{repo ? `, in ${repo}` : ""}</p>
-      {repo ? (
+      <p className="text-second">{status.text}{repo && status.kind === "synced" ? `, in ${repo}` : ""}</p>
+      {repo && (
         <div className="mt-4 flex flex-wrap gap-3">
           <button className="btn btn-soft" type="button" onClick={() => sync()}>Save to GitHub now</button>
           <a className="btn btn-soft" href={`https://github.com/${repo}/commits`} target="_blank" rel="noopener">See every saved version</a>
           <button className="btn btn-soft" type="button" onClick={() => { disconnect(); setMessage("Disconnected. Your record is still in this browser and on GitHub."); }}>Disconnect this browser</button>
         </div>
-      ) : (
+      )}
+      {(!repo || status.kind === "stopped") && (
         <>
           <p className="mt-3 max-w-[62ch]">A browser can lose its data. Safari deletes it after seven days of browsing without a visit to this site. Connect a private GitHub repository once, and every change is also saved there with its full history. It also lets you carry on from another device.</p>
           <ol className="mt-4 max-w-[62ch] list-decimal space-y-2 pl-5">
             <li><a className="link" href={tokenPage} target="_blank" rel="noopener">Open the GitHub token page</a>. The name, the 90 days and the permission are already filled in.</li>
             <li>Under “Repository access”, choose “Only select repositories” and pick your private progress repository.</li>
             <li>Check that “Contents” says “Read and write”, then generate the token and copy it.</li>
-            <li>Paste it here. It stays in this browser and is only sent to GitHub.</li>
+            <li>Paste it here. It is kept in this browser and sent only to GitHub. Any other page on this github.io address could read it, which is why it should open one repository and nothing else.</li>
           </ol>
           <form onSubmit={submit} className="mt-5 grid max-w-md gap-4">
-            <label className="grid gap-1 text-sm font-medium">Private repository<input key={String(loaded)} className="field font-normal" name="repo" required pattern="(https://github\.com/)?[\w.\-]+/[\w.\-]+/?" defaultValue={owner ? `${owner}/search-roadmap-progress` : ""} placeholder="your-name/search-roadmap-progress" autoCapitalize="none" autoCorrect="off" spellCheck={false} /></label>
+            <label className="grid gap-1 text-sm font-medium">Private repository<input key={`${loaded}${repo}`} className="field font-normal" name="repo" required title="owner/repository, for example your-name/search-roadmap-progress" pattern="(https://github\.com/)?[\w.\-]+/[\w.\-]+/?" defaultValue={repo ?? (owner ? `${owner}/search-roadmap-progress` : "")} placeholder="your-name/search-roadmap-progress" autoCapitalize="none" autoCorrect="off" spellCheck={false} /></label>
             <label className="grid gap-1 text-sm font-medium">Token<input className="field font-normal" name="token" type="password" required autoComplete="off" placeholder="github_pat_" /></label>
             <button className="btn justify-self-start" disabled={busy || !loaded}>Connect and test</button>
           </form>

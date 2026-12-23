@@ -42,7 +42,7 @@ export const FORECAST = [
   { p: 75, by: "End of 2027", t: "Google takes visible action against AI-answer manipulation, such as fake \"best of\" lists",
     why: "The spam policy has covered AI answers since May 2026 [[gupdates]]. The weakness has been shown in public [[bbc]], and self-promoting lists are already under study [[lists]].",
     against: "Google rarely confirms specific actions, so it may happen without proof.", wrong: "No named policy change, spam update note or widely confirmed action by December 2027.",
-    act: "Never sell fake lists or planted mentions. They are a debt with interest." },
+    act: "Never sell fake lists or planted mentions." },
   { p: 65, by: "End of 2027", t: "Proof of first-hand work becomes the main difference between pages that win and pages that don't",
     why: "Google's guide points to content that isn't a commodity [[gaiguide]]. ChatGPT's citations moved toward research bodies, brands and hands-on testers [[ahfanout]].",
     against: "Big brands may win anyway, whatever they publish.", wrong: "Independent studies in 2027 find no link between original data and citations or rankings.",

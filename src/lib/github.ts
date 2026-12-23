@@ -44,7 +44,7 @@ export async function checkRepo(cfg: Config) {
 const FILE = "/contents/progress.json";
 async function load(cfg: Config): Promise<{ rec: Rec; sha: string } | null> {
   const r = await call(cfg, FILE);
-  if (r.status === 404) { await checkRepo(cfg); return null; }
+  if (r.status === 404) return null; // no file yet, or no such repository: checkRepo tells them apart before the first write
   if (!r.ok) throw new SyncError("data");
   const f = await r.json();
   // Files over 1 MB come back without their text. Treating that as empty would wipe the record.
@@ -55,13 +55,16 @@ async function load(cfg: Config): Promise<{ rec: Rec; sha: string } | null> {
 /**
  * Pull, merge, then push. `read` and `write` touch the copy on this device.
  * Nothing waits between them, so an edit made during a request is never lost.
+ * `sent` holds the note times of the last upload, whose answer may never have arrived.
  */
-export async function syncOnce(cfg: Config, read: () => Rec, write: (r: Rec) => void, base: Base, force = false): Promise<Base> {
+export async function syncOnce(cfg: Config, read: () => Rec, write: (r: Rec) => void, base: Base, { force = false, sent = {}, onSend = () => {} }: { force?: boolean; sent?: Base; onSend?: (notes: Base) => void } = {}): Promise<Base> {
   for (let attempt = 0; attempt < 4; attempt++) {
     const remote = await load(cfg);
-    const merged = remote ? merge(read(), remote.rec, base) : read();
+    const merged = remote ? merge(read(), remote.rec, base, sent) : read();
     write(merged);
     if (remote && !force && same(merged, remote.rec)) return baseOf(merged);
+    await checkRepo(cfg); // it may have been made public since the last save
+    onSend(sent = baseOf(merged));
     const days = Object.values(view(merged).days).filter((d) => d.doneAt).length;
     const r = await call(cfg, FILE, { message: `Progress: ${days} of 30 days done`, content: encode(serialize(merged)), sha: remote?.sha });
     if (r.ok) return baseOf(merged);

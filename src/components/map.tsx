@@ -56,10 +56,11 @@ export function RouteMap({ stops, weeks }: { stops: Stop[]; weeks: string[] }) {
                     <li key={s.id} className={`stop ${state} ${s.review ? "review" : ""} ${state === "done" ? "on" : ""}`} style={{ gridColumn: back ? 7 - j : j + 1 }}>
                       {s.day > 1 && <span className={j ? "rail" : "turn"} aria-hidden="true" />}
                       {here && <span className="here">You are here</span>}
-                      <Link href={`/day/${s.day}/`} aria-current={here ? "step" : undefined} aria-label={`Day ${s.day}: ${s.title}${SAY[state]}`}>
+                      <Link href={`/day/${s.day}/`} aria-current={here ? "step" : undefined}>
                         {state === "done" && <Icon name="check" size={16} stroke={3} className="tick" />}
                         <span className="name">{s.short}</span>
                         <small>Day {s.day}{start ? `, ${nice(addDays(start, s.day - 1), false)}` : ""}</small>
+                        <span className="sr-only">. {s.title}{SAY[state]}</span>
                       </Link>
                     </li>
                   );

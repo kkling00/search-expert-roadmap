@@ -46,10 +46,8 @@ test("a saved file survives a round trip, and junk is refused", () => {
   assert(same(parse(serialize(r)), r));
   for (const bad of ["", "[]", "{}", '{"version":1}', '{"version":2,"fields":{}}']) assert.throws(() => parse(bad));
   const at = "2026-12-23T10:00:00.000Z";
-  assert.deepEqual(Object.keys(parse(JSON.stringify({ version: 1, fields: {
-    "d01/done": { v: "yes", at }, "d01/note": { v: "ok", at }, "x/y": { v: 1, at }, start: { v: "soon", at }, "d02/done": { v: true, at: "today" }, "log/1": { v: { what: 1 }, at },
-  } }))), ["d01/note"]);
-  assert.deepEqual(parse('{"version":1,"fields":{"__proto__":{"v":true,"at":"2026-12-23T10:00:00.000Z"}}}'), {});
+  for (const [k, f] of Object.entries({ "d01/done": { v: "yes", at }, "x/y": { v: 1, at }, start: { v: "soon", at }, "d02/done": { v: true, at: "today" }, "log/1": { v: { what: 1 }, at }, ["__proto__"]: { v: true, at } }))
+    assert.throws(() => parse(JSON.stringify({ version: 1, fields: { "d01/note": { v: "ok", at }, [k]: f } })), /damaged entry/, k);
 });
 
 test("review days bring back only questions still wrong", () => {

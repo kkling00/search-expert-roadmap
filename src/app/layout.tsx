@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", colorScheme: "light dark", themeColor: [{ media: "(prefers-color-scheme: light)", color: "#fafafa" }, { media: "(prefers-color-scheme: dark)", color: "#141415" }] };
 
-// The GitHub token lives in this browser, so the page may only talk to itself and to GitHub.
+// The GitHub token lives in this browser, so scripts here may only connect to this site and to GitHub.
 const CSP = `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ${API}; object-src 'none'; base-uri 'none'; form-action 'none'`;
 
 export default function Layout({ children }: { children: React.ReactNode }) {

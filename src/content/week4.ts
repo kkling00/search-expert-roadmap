@@ -290,7 +290,7 @@ List the results with their URLs. Don't open any page.</code></pre>
   read: ["sej27", "rankability", "uprise"] },
 
 { id: "d30", week: 5, review: true, title: "Capstone: original research and a client-ready audit", covers: "Everything",
-  goal: "Finish with two things you can show a stranger: a published study and a professional audit.",
+  goal: "Show a stranger two things you made: a published study and a professional audit.",
   body: `
 <h2>Part one: publish a small study</h2>
 <p>Run the study you designed on day 15. Keep it small and careful. For example, check 30 to 50 websites in one trade and one place for five clear yes-or-no questions.</p>
@@ -303,7 +303,7 @@ List the results with their URLs. Don't open any page.</code></pre>
 <h2>What you are now, honestly</h2>
 <p>After 30 days you will know more than most people who sell this. You will be a capable practitioner. You won't be the foremost expert, because nobody becomes that by studying. The title comes from publishing original findings, getting results for clients, and being right in public over years.</p>
 {{path}}
-<p>So the next step isn't another course. It is the first paying client, then the second study.</p>`,
+<p>Next, find your first paying client, then run a second study.</p>`,
   right: ["Two months of watching one field", `A field in ChatGPT's data named where each result came from. Peec AI collected it from 21 May to 21 July 2026 and published the finding that ChatGPT has its own search index [[peec]]. This course cites it. The study took one clear question and patience.`],
   wrong: ["Another month of studying", `Your knowledge isn't what is stopping sales. If you finish this course and start a second one before you have spoken with ten prospects, you are hiding.`],
   tasks: ["Publish the study on your own site.", "Finish the sample audit and remove anything private.", "Take the exam.", "Write down the three studies you will do next, with months.", "Contact five people who would find the study useful. Use your normal approval steps before you send."],

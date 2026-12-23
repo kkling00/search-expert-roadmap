@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { best, count, missed, nice, shuffled, stateOf, type Quizzed } from "@/lib/logic";
 import { emptyDay } from "@/lib/record";
 import { save, useRecord } from "@/lib/store";
@@ -19,7 +19,7 @@ export function WeekStrip({ week, day }: { week: { id: string; day: number; titl
           <li key={d.id} className="relative flex-1 last:flex-none">
             {i < week.length - 1 && <span aria-hidden="true" className="absolute left-4 right-[-1rem] top-1/2 -mt-0.5 h-1 bg-route opacity-30" />}
             <Link href={`/day/${d.day}/`} aria-current={here ? "page" : undefined} aria-label={`Day ${d.day}: ${d.title}${state === "done" ? ", done" : ""}`} title={d.title}
-              className={`relative grid size-8 place-items-center rounded-full border-[3px] border-route text-sm font-medium tabular-nums transition-transform duration-150 active:scale-95 ${state === "done" ? "bg-route text-on-route" : "bg-page"} ${here ? "outline-2 outline-offset-2 outline-ink" : ""}`}>
+              className={`relative grid size-8 place-items-center rounded-full border-[3px] border-route text-sm font-medium tabular-nums transition-transform duration-150 active:scale-95 ${state === "done" ? "bg-route text-on-route" : "bg-page"} ${here ? "outline-2 outline-offset-2 outline-ink focus-visible:outline-4" : ""}`}>
               {d.day}
             </Link>
           </li>
@@ -55,7 +55,7 @@ export function ReadingList({ id, items }: { id: string; items: Reading[] }) {
     <ul>
       {items.map((s) => (
         <li key={s.id} className="flex gap-3 py-2">
-          <input type="checkbox" className={box} disabled={!loaded} aria-label={`I read: ${s.title}`} checked={!!day.read[s.id]} onChange={(e) => save(`${id}/read/${s.id}`, e.target.checked)} />
+          <label className="-m-3 self-start p-3"><input type="checkbox" className={`${box} block`} disabled={!loaded} aria-label={`I read: ${s.title}`} checked={!!day.read[s.id]} onChange={(e) => save(`${id}/read/${s.id}`, e.target.checked)} /></label>
           <span><a className="link" href={s.url} target="_blank" rel="noopener">{s.title}</a><small className="block text-sm text-mute">{s.publisher}, {s.date}</small></span>
         </li>
       ))}
@@ -69,7 +69,7 @@ export function Notes({ id, prompt }: { id: string; prompt: string }) {
     <>
       <p id="note-help" className="mb-3 text-second">{prompt}</p>
       <textarea id="note" rows={8} className="field resize-y" aria-describedby="note-help" disabled={!loaded} value={day.note} onChange={(e) => save(`${id}/note`, e.target.value)} />
-      <SaveStatus className="mt-2" />
+      <SaveStatus className="mt-2" live={false} />
     </>
   );
 }
@@ -82,33 +82,35 @@ export function Quiz({ id, review, own, bank }: { id: string; review: boolean; o
     <>
       {/* A review quiz depends on earlier answers, so it waits for the record. */}
       {review && !loaded ? <p className="text-second">Opening your record</p>
-        : <Round key={round} id={id} review={review} own={own} extra={() => missed(bank, view.days)} round={day.quiz.length} again={() => setRound(round + 1)} />}
+        : <Round key={round} id={id} review={review} own={own} extra={() => missed(bank, view.days)} round={day.quiz.length} retry={round > 0} again={() => setRound(round + 1)} />}
       {day.quiz.length > 0 && <p className="mt-4 text-sm text-mute">Attempts: {day.quiz.map((t) => `${t.score} of ${t.total} on ${nice(t.at)}`).join(", ")}</p>}
     </>
   );
 }
 
-function Round({ id, review, own, extra, round, again }: { id: string; review: boolean; own: Quizzed[]; extra: () => Quizzed[]; round: number; again: () => void }) {
+function Round({ id, review, own, extra, round, retry, again }: { id: string; review: boolean; own: Quizzed[]; extra: () => Quizzed[]; round: number; retry: boolean; again: () => void }) {
   const { loaded } = useRecord();
   // Fixed for the whole attempt, so nothing moves while you answer.
   const [items] = useState(() => [...own, ...extra()].map((q) => ({ ...q, order: shuffled(q.options.length, `${q.id}-${round}`) })));
   const [picks, setPicks] = useState<Record<string, number>>({});
   const [result, setResult] = useState<number | null>(null);
-  const [gap, setGap] = useState("");
+  const [gap, setGap] = useState<number | null>(null);
   const form = useRef<HTMLFormElement>(null);
   const added = items.length - own.length;
+  // A new round replaces the button that was just pressed, so focus needs a new home.
+  useEffect(() => { if (retry) form.current?.querySelector("input")?.focus(); }, [retry]);
 
   function check() {
     const empty = items.findIndex((q) => picks[q.id] === undefined);
     if (empty >= 0) {
-      setGap(`Question ${empty + 1} has no answer yet`);
+      setGap(empty);
       form.current?.querySelectorAll("fieldset")[empty].querySelector("input")?.focus();
       return;
     }
     const a: Record<string, 0 | 1> = Object.fromEntries(items.map((q) => [q.id, picks[q.id] === 0 ? 1 : 0]));
     const score = items.filter((q) => a[q.id]).length;
     save(`${id}/quiz/${crypto.randomUUID()}`, { score, total: items.length, a });
-    setGap(""); setResult(score);
+    setGap(null); setResult(score);
   }
 
   return (
@@ -117,19 +119,20 @@ function Round({ id, review, own, extra, round, again }: { id: string; review: b
       {items.map((q, i) => {
         const right = picks[q.id] === 0;
         return (
-          <fieldset key={q.id} disabled={!loaded || result !== null} className="mb-7 min-w-0">
+          <fieldset key={q.id} disabled={!loaded || result !== null} className="mb-7 min-w-0" aria-describedby={gap === i ? `${q.id}-gap` : undefined}>
             <legend className="mb-1 font-medium">{i + 1}. {q.q}{q.id.startsWith(id) ? "" : <span className="font-normal text-mute"> (from day {q.day})</span>}</legend>
+            {gap === i && <p id={`${q.id}-gap`} className="mb-1 text-bad">Choose an answer to this question first</p>}
             {q.order.map((o) => (
               <label key={o} className={`-mx-3 flex gap-3 rounded-lg px-3 py-2 transition-colors duration-150 ${result === null ? "hover:bg-raised active:bg-raised" : o === 0 ? "font-medium" : picks[q.id] === o ? "text-bad" : "text-mute"}`}>
-                <input type="radio" className={box} name={q.id} checked={picks[q.id] === o} onChange={() => setPicks({ ...picks, [q.id]: o })} />
-                <span>{q.options[o]}</span>
+                <input type="radio" className={box} name={q.id} checked={picks[q.id] === o} onChange={() => { setPicks({ ...picks, [q.id]: o }); setGap(null); }} />
+                <span>{q.options[o]}{result !== null && o === 0 && !right && " (correct answer)"}</span>
               </label>
             ))}
             {result !== null && <p className="appear mt-1"><b className={`font-medium ${right ? "text-good" : "text-bad"}`}>{right ? "Correct." : "Not quite."}</b> <span className="text-second">{q.why}</span></p>}
           </fieldset>
         );
       })}
-      <p role="status" className={gap || result !== null ? "mb-3 font-medium" : ""}>{gap || (result !== null ? `You got ${result} of ${items.length}` : "")}</p>
+      <p role="status" className={result !== null ? "mb-3 font-medium" : ""}>{result !== null ? `You got ${result} of ${items.length}` : ""}</p>
       {result === null ? <button className="btn" disabled={!loaded}>Check my answers</button>
         : <button className="btn btn-soft" type="button" onClick={again}>Try again in a new order</button>}
     </form>

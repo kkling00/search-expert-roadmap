@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { checkRepo, syncOnce, SyncError, type Config } from "./github.ts";
-import { merge, parse, serialize, stamp, view, type Base, type Rec, type View } from "./record.ts";
+import { baseOf, merge, parse, serialize, stamp, view, type Base, type Rec, type View } from "./record.ts";
 
 // Every GitHub Pages site of one account shares the same storage, so the names must be specific.
 const KEY = "search-expert-roadmap:record", CONFIG = "search-expert-roadmap:github", BASE_KEY = "search-expert-roadmap:base";
@@ -9,12 +9,15 @@ const WAIT = 8000;
 export type Status = { kind: "device" | "saving" | "synced" | "waiting" | "stopped" | "unsaved"; text: string };
 export type Snapshot = { loaded: boolean; rec: Rec; view: View; status: Status; repo: string | null };
 
+const BLOCKED: Status = { kind: "unsaved", text: "This browser is blocking storage, so nothing is saved here. Download a copy before you leave." };
+const DAMAGED: Status = { kind: "stopped", text: "The record in this browser was damaged and has been set aside. Connect GitHub or restore a backup to bring it back." };
 const DEVICE: Status = { kind: "device", text: "Saved in this browser only" };
 const EMPTY: Snapshot = { loaded: false, rec: {}, view: view({}), status: { kind: "device", text: "Opening your record" }, repo: null };
-let snap = EMPTY, config: Config | null = null, timer: ReturnType<typeof setTimeout> | undefined, running = false, again = false, lastSync = 0;
+let snap = EMPTY, config: Config | null = null, timer: ReturnType<typeof setTimeout> | undefined, running = false, again = false, lastSync = 0, edits = 0, blocked = false;
 const listeners = new Set<() => void>();
 
 const update = (p: Partial<Snapshot>) => {
+  if (blocked && p.status) p = { ...p, status: BLOCKED }; // a good GitHub save must not hide it
   snap = { ...snap, ...p, ...(p.rec ? { view: view(p.rec) } : {}) };
   listeners.forEach((f) => f());
 };
@@ -24,14 +27,24 @@ function fromDisk(): Rec {
   const text = localStorage.getItem(KEY);
   if (!text) return {};
   try { return parse(text); } catch {
-    localStorage.setItem(`${KEY}:unreadable`, text); // keep it, in case it can be repaired by hand
+    localStorage.setItem(`${KEY}:unreadable:${Date.now()}`, text); // keep it, in case it can be repaired by hand
+    localStorage.removeItem(KEY);
+    update({ status: DAMAGED });
     return {};
   }
 }
 
-function baseFor(cfg: Config): Base {
-  const b = JSON.parse(localStorage.getItem(BASE_KEY) ?? "{}");
-  return b.repo === cfg.repo ? b.notes : {};
+function stored<T>(key: string): T | null {
+  try { return JSON.parse(localStorage.getItem(key) ?? "null"); } catch { return null; }
+}
+type Synced = { repo: string; notes: Base; sent?: Base };
+const setBase = (b: Synced) => { try { localStorage.setItem(BASE_KEY, JSON.stringify(b)); } catch { /* storage is blocked: commit reports it */ } };
+
+/** One sync, remembering what GitHub was last known to hold. */
+async function run(cfg: Config, force = false) {
+  const b = stored<Synced>(BASE_KEY), known = b?.repo === cfg.repo ? b : { repo: cfg.repo, notes: {} };
+  const notes = await syncOnce(cfg, () => snap.rec, (r) => commit((now) => merge(now, r)), known.notes, { force, sent: known.sent, onSend: (sent) => setBase({ ...known, sent }) });
+  setBase({ repo: cfg.repo, notes });
 }
 
 /** Another tab may have saved since, so every write starts from what is stored now. */
@@ -41,13 +54,16 @@ function commit(change: (r: Rec) => Rec) {
   rec = change(rec);
   try {
     localStorage.setItem(KEY, serialize(rec));
-    update({ rec, ...(snap.status.kind === "unsaved" ? { status: DEVICE } : {}) });
+    const cleared = blocked; blocked = false;
+    update({ rec, ...(cleared ? { status: DEVICE } : {}) });
   } catch {
-    update({ rec, status: { kind: "unsaved", text: "This browser is blocking storage, so nothing is saved. Download a copy before you leave." } });
+    blocked = true;
+    update({ rec, status: BLOCKED });
   }
 }
 
 export function save(key: string, v: unknown) {
+  edits++;
   commit((r) => {
     const day = key.match(/^d\d\d/)?.[0];
     if (day && !r[`${day}/started`]) r = stamp(r, `${day}/started`, true);
@@ -67,15 +83,14 @@ export async function sync(): Promise<void> {
   clearTimeout(timer);
   if (!config) return;
   if (running) { again = true; return; }
-  const cfg = config;
+  const cfg = config, before = edits;
   running = true;
   update({ status: { kind: "saving", text: "Saving to GitHub" } });
   try {
-    const next = await syncOnce(cfg, () => snap.rec, (r) => commit((now) => merge(now, r)), baseFor(cfg));
+    await run(cfg);
     if (config !== cfg) return;
-    localStorage.setItem(BASE_KEY, JSON.stringify({ repo: cfg.repo, notes: next }));
     lastSync = Date.now();
-    update({ status: { kind: "synced", text: `Saved to GitHub at ${time()}` } });
+    if (edits === before) update({ status: { kind: "synced", text: `Saved to GitHub at ${time()}` } });
   } catch (e) {
     if (config !== cfg) return;
     const p = e instanceof SyncError ? e : new SyncError("offline");
@@ -90,13 +105,14 @@ export async function sync(): Promise<void> {
 
 /** Proves the token works by writing to the repository and reading the file back. */
 export async function connect(cfg: Config) {
+  const before = edits;
   await checkRepo(cfg);
-  const base = await syncOnce(cfg, () => snap.rec, (r) => commit((now) => merge(now, r)), baseFor(cfg), true);
-  await syncOnce(cfg, () => snap.rec, (r) => commit((now) => merge(now, r)), base);
+  await run(cfg, true);
+  await run(cfg);
   localStorage.setItem(CONFIG, JSON.stringify(cfg));
-  localStorage.setItem(BASE_KEY, JSON.stringify({ repo: cfg.repo, notes: base }));
   config = cfg; lastSync = Date.now();
   update({ repo: cfg.repo, status: { kind: "synced", text: `Saved to GitHub at ${time()}` } });
+  if (edits !== before) schedule();
 }
 
 export function disconnect() {
@@ -106,26 +122,29 @@ export function disconnect() {
   update({ repo: null, status: DEVICE });
 }
 
-/** Adds a downloaded copy to this record. Newer changes win, and nothing is removed. */
+/** Adds a downloaded copy to this record. A note that is newer in the file is added to the one here, not swapped for it. */
 export function restore(text: string) {
   const file = parse(text);
-  commit((r) => merge(r, file));
+  edits++;
+  commit((r) => merge(r, file, Object.fromEntries(Object.entries(baseOf(file)).filter(([k, at]) => r[k] && at < r[k].at))));
   schedule(0);
   return Object.keys(file).length;
 }
 
 function boot() {
   try {
+    snap = { ...snap, status: DEVICE };
     const rec = fromDisk();
-    config = JSON.parse(localStorage.getItem(CONFIG) ?? "null");
-    update({ loaded: true, rec, repo: config?.repo ?? null, status: DEVICE });
+    config = stored<Config>(CONFIG);
+    update({ loaded: true, rec, repo: config?.repo ?? null });
   } catch {
-    update({ loaded: true, status: { kind: "unsaved", text: "This browser is blocking storage, so nothing is saved. Download a copy before you leave." } });
+    blocked = true;
+    update({ loaded: true, status: BLOCKED });
   }
   sync();
   addEventListener("storage", (e) => {
     if (e.key === KEY && e.newValue) { try { update({ rec: merge(snap.rec, parse(e.newValue)) }); } catch { /* the other tab reports it */ } }
-    if (e.key === CONFIG) { config = JSON.parse(e.newValue ?? "null"); update({ repo: config?.repo ?? null, ...(config ? {} : { status: DEVICE }) }); }
+    if (e.key === CONFIG) { config = stored<Config>(CONFIG); update({ repo: config?.repo ?? null, ...(config ? {} : { status: DEVICE }) }); }
   });
   addEventListener("online", () => sync());
   document.addEventListener("visibilitychange", () => {
@@ -133,9 +152,10 @@ function boot() {
   });
 }
 
-const subscribe = (f: () => void) => {
+export const current = () => snap;
+export const subscribe = (f: () => void) => {
   listeners.add(f);
   if (snap === EMPTY) boot();
   return () => { listeners.delete(f); };
 };
-export const useRecord = () => useSyncExternalStore(subscribe, () => snap, () => EMPTY);
+export const useRecord = () => useSyncExternalStore(subscribe, current, () => EMPTY);

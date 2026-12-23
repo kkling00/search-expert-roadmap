@@ -5,14 +5,14 @@ import { bars } from "@/content/diagrams";
 import { STATE } from "@/content/outlook";
 import { rich } from "@/lib/rich";
 
-export const metadata: Metadata = { title: "Search today" };
+export const metadata: Metadata = { title: "Search trends" };
 const Html = ({ html }: { html: string }) => <span dangerouslySetInnerHTML={{ __html: rich(html) }} />;
 const Fig = ({ html }: { html: string }) => <div dangerouslySetInnerHTML={{ __html: rich(html) }} />;
 
 export default function Page() {
   return (
     <>
-      <h1 className="title">Search today</h1>
+      <h1 className="title">Search trends</h1>
       <p className="lead mt-3">Checked on {CHECKED}. AI answers are growing quickly, search still sends most visits, and people click less when an AI answer appears.</p>
 
       <h2 className="h2">AI&apos;s share of visits is small and rising fast</h2>

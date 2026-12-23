@@ -5,16 +5,16 @@ import { useRecord } from "@/lib/store";
 import { Icon } from "./icons";
 
 const PAGES = [
-  ["/", "Map", "map"], ["/today/", "Search today", "chart"], ["/forecast/", "Forecast", "compass"], ["/record/", "My record", "list"], ["/sources/", "Sources", "library"],
+  ["/", "Map", "map"], ["/today/", "Trends", "chart"], ["/forecast/", "Forecast", "compass"], ["/record/", "My record", "list"], ["/sources/", "Sources", "library"],
 ] as const;
 
-export function SaveStatus({ className = "" }: { className?: string }) {
+export function SaveStatus({ className = "", live = true }: { className?: string; live?: boolean }) {
   const { status } = useRecord();
   const alert = status.kind === "stopped" || status.kind === "unsaved";
   return (
-    <p role="status" className={`text-sm leading-5 ${alert ? "text-bad" : "text-mute"} ${className}`}>
+    <p role={live ? "status" : undefined} className={`text-sm leading-5 ${alert ? "text-bad" : "text-mute"} ${className}`}>
       {status.text}
-      {(alert || status.kind === "device") && <>. <Link className="link text-inherit!" href="/record/#saving">{alert ? "Fix it" : "Back it up"}</Link></>}
+      {(alert || status.kind === "device") && <>{alert ? " " : ". "}<Link className="link text-inherit!" href="/record/#saving">{alert ? "Fix it" : "Back it up"}</Link></>}
     </p>
   );
 }
@@ -39,7 +39,7 @@ export function Nav() {
       <nav aria-label="Main" className="bar fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 px-1 pb-[env(safe-area-inset-bottom)] lg:hidden">
         {PAGES.map(([href, label, icon]) => (
           <Link key={href} href={href} aria-current={active(href) ? "page" : undefined}
-            className="flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium text-second aria-[current]:text-ink aria-[current]:font-semibold">
+            className="flex min-h-14 flex-col items-center justify-center gap-0.5 text-center text-xs font-medium [overflow-wrap:anywhere] text-second aria-[current]:text-ink aria-[current]:font-semibold">
             <Icon name={icon} size={20} stroke={active(href) ? 2 : 1.5} />{label}
           </Link>
         ))}

@@ -26,14 +26,17 @@ function validValue(key: string, v: unknown): boolean {
   return false;
 }
 
-/** Reads a saved copy. Throws when the text isn't a study record, so a bad file never replaces a good one. */
+/** Reads a saved copy. Throws on anything it doesn't understand, so that a later save can't quietly erase it. */
 export function parse(text: string): Rec {
   let data: unknown;
   try { data = JSON.parse(text); } catch { throw new Error("This isn't a study record file."); }
   if (!isObject(data) || !isObject(data.fields)) throw new Error("This isn't a study record file.");
   if (data.version !== 1) throw new Error("This record was made by a newer version of the course. Reload the page and try again.");
   const out: Rec = {};
-  for (const [k, f] of Object.entries(data.fields)) if (isObject(f) && isTime(f.at) && validValue(k, f.v)) out[k] = { v: f.v, at: f.at };
+  for (const [k, f] of Object.entries(data.fields)) {
+    if (!isObject(f) || !isTime(f.at) || !validValue(k, f.v)) throw new Error(`This study record has a damaged entry (${k.slice(0, 40)}), so it wasn't used.`);
+    out[k] = { v: f.v, at: f.at };
+  }
   return out;
 }
 
@@ -54,12 +57,12 @@ export type Base = Record<string, string>;
 export const baseOf = (r: Rec): Base => Object.fromEntries(Object.entries(r).filter(([k]) => k.endsWith("/note")).map(([k, f]) => [k, f.at]));
 
 /** With `base`, a note edited on two devices since the last sync keeps both texts instead of losing one. */
-export function merge(local: Rec, remote: Rec, base?: Base): Rec {
+export function merge(local: Rec, remote: Rec, base?: Base, sent: Base = {}): Rec {
   const out: Rec = { ...local };
   for (const [k, r] of Object.entries(remote)) {
     const l = local[k];
     out[k] = l ? newer(l, r) : r;
-    if (!l || !base || !k.endsWith("/note") || l.at === r.at || base[k] === l.at || base[k] === r.at) continue;
+    if (!l || !base || !k.endsWith("/note") || l.at === r.at || base[k] === l.at || base[k] === r.at || sent[k] === r.at) continue;
     const [last, first] = out[k] === l ? [String(l.v), String(r.v)] : [String(r.v), String(l.v)];
     if (!first.trim() || last.includes(first)) continue;
     out[k] = stamp(out, k, first.includes(last) ? first : `${last}\n\nAlso written on another device:\n${first}`)[k];

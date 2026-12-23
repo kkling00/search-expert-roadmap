@@ -180,7 +180,7 @@ export const week1: Lesson[] = [
 { id: "d06", week: 1, title: "Telling evidence from hype", covers: "Judging SEO claims, tools and studies",
   goal: "Rate any SEO or GEO claim in two minutes and explain the rating.",
   body: `
-<h2>This is the skill that makes an expert</h2>
+<h2>How to check a claim</h2>
 <p>The field is full of confident claims, many of them from people selling something. Your edge is knowing what is proven, what is likely and what is made up.</p>
 {{ladder}}
 <h2>Four questions for any claim</h2>
@@ -216,7 +216,7 @@ export const week1: Lesson[] = [
   read: ["ahschema", "geo", "gthird"] },
 
 { id: "d07", week: 1, review: true, title: "Review 1: record your starting point", covers: "Review of days 1 to 6; baseline",
-  goal: "Have a dated baseline for your own site, so that progress can be proven later.",
+  goal: "Prove progress later, using a dated baseline for your own site.",
   body: `
 <h2>Why a baseline matters</h2>
 <p>Without a "before", you can't show an "after". This applies to your own learning and to every client you take on.</p>
