@@ -34,7 +34,7 @@ export function RouteMap({ stops, weeks }: { stops: Stop[]; weeks: string[] }) {
         <div className="flex flex-wrap items-center gap-3">
           {next ? <Link className="btn" href={`/day/${next.day}/`}>{days[next.id]?.startedAt || done ? "Continue with" : "Open"} day {next.day}</Link> : <Link className="btn" href="/record/">See your record</Link>}
           {loaded && !start && <button className="btn btn-soft" type="button" onClick={() => save("start", ymd(new Date()))}>Start the 30 days today</button>}
-          {start && <label className="flex items-center gap-2 text-sm text-second">Start date <input className="field w-auto! py-2!" type="date" value={start} onChange={(e) => e.target.value && save("start", e.target.value)} /></label>}
+          {start && <label className="flex items-center gap-2 text-sm text-second">Start date <input className="field w-auto! py-2!" type="date" max="9999-12-31" value={start} onChange={(e) => e.target.value && save("start", e.target.value)} /></label>}
         </div>
       </header>
 

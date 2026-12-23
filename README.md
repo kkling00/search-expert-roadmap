@@ -9,8 +9,8 @@ Built with Next.js, React and Tailwind CSS. It is a static site, and a push to `
 ## How progress is saved
 
 1. Every change is saved in the browser at once.
-2. If you connect a private GitHub repository on the My record page, each change is also written there as `progress.json`. Every save is a commit, so older versions can be brought back.
-3. You can download a backup and restore it. Restoring adds to your record and never removes note text.
+2. If you connect a private GitHub repository on the My record page, each change is also written there as `progress.json`. Every save is a commit, so you can open an older version on GitHub and copy text back from it.
+3. You can download a backup and restore it. Restoring adds to your record, brings back a note you emptied, and never removes note text.
 
 When two copies differ, the newest change to each field wins. A note edited on two devices at once keeps both texts. The access token stays in the browser. Use a fine-grained token that can only open the progress repository, because other pages on the same github.io address share this browser storage.
 

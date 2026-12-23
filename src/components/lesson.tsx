@@ -12,7 +12,7 @@ const useDay = (id: string) => useRecord().view.days[id] ?? emptyDay();
 export function WeekStrip({ week, day }: { week: { id: string; day: number; title: string }[]; day: number }) {
   const { view } = useRecord();
   return (
-    <ol className="flex max-w-md" aria-label="Days in this part">
+    <ol className="flex max-w-md flex-wrap gap-y-2" aria-label="Days in this part">
       {week.map((d, i) => {
         const state = stateOf(view.days[d.id]), here = d.day === day;
         return (
@@ -82,7 +82,7 @@ export function Quiz({ id, review, own, bank }: { id: string; review: boolean; o
     <>
       {/* A review quiz depends on earlier answers, so it waits for the record. */}
       {review && !loaded ? <p className="text-second">Opening your record</p>
-        : <Round key={round} id={id} review={review} own={own} extra={() => comeback(id, bank, view.days)} round={day.quiz.length} retry={round > 0} again={() => setRound(round + 1)} />}
+        : <Round key={`${round}-${loaded}`} id={id} review={review} own={own} extra={() => comeback(id, bank, view.days)} round={day.quiz.length} retry={round > 0} again={() => setRound(round + 1)} />}
       {day.quiz.length > 0 && <p className="mt-4 text-sm text-mute">Attempts: {day.quiz.map((t) => `${t.score} of ${t.total} on ${nice(t.at)}`).join(", ")}</p>}
     </>
   );

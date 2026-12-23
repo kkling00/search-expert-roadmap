@@ -18,14 +18,15 @@ export const questionsOf = (l: Lesson): Quizzed[] =>
 /** Every earlier question, for a review day to draw from. */
 export const bankFor = (lesson: Lesson, lessons: Lesson[]) => (lesson.review ? lessons.filter((l) => l.id < lesson.id).flatMap(questionsOf) : []);
 
-/** A same-day retry only shows short-term memory, so a miss is cleared by a later review and nothing else. */
+/** Only the first answer on each day counts, because a retry minutes later shows short-term memory. The latest day decides. */
 export function missed(bank: Quizzed[], days: Record<string, DayRecord>) {
-  const verdict: Record<string, { at: string; ok: number; review: boolean }> = {};
-  for (const [day, d] of Object.entries(days)) for (const t of d.quiz) for (const [id, ok] of Object.entries(t.a)) {
-    const review = !id.startsWith(day), old = verdict[id];
-    if (!old || (review !== old.review ? review : review ? t.at > old.at : t.at < old.at)) verdict[id] = { at: t.at, ok, review };
+  const verdict: Record<string, number> = {};
+  for (const day of Object.keys(days).sort()) {
+    const first: Record<string, number> = {};
+    for (const t of days[day].quiz) for (const [id, ok] of Object.entries(t.a)) first[id] ??= ok;
+    Object.assign(verdict, first);
   }
-  return bank.filter((q) => verdict[q.id] && !verdict[q.id].ok);
+  return bank.filter((q) => verdict[q.id] === 0);
 }
 
 /** What a review day adds: every open miss, then six questions from at least a week ago. */

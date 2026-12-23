@@ -15,7 +15,7 @@ export type View = { start?: string; days: Record<string, DayRecord>; log: LogEn
 const isObject = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null && !Array.isArray(x);
 const isTime = (x: unknown): x is string => typeof x === "string" && /^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(x) && !Number.isNaN(Date.parse(x));
 
-function validValue(key: string, v: unknown): boolean {
+export function validValue(key: string, v: unknown): boolean {
   if (key === "start") return typeof v === "string" && /^\d{4}-\d\d-\d\d$/.test(v) && !Number.isNaN(Date.parse(v));
   if (/^log\/[\w-]+$/.test(key)) return isObject(v) && typeof v.what === "string" && typeof v.url === "string";
   const day = key.match(/^d\d\d\/(.+)$/)?.[1];

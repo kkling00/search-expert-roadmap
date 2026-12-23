@@ -60,6 +60,8 @@ test("review days bring back only questions still wrong", () => {
   assert.deepEqual(g.missed(bank(7), later.days), []);
   const retried = view(set(set({}, "d01/quiz/a", wrong, 0), "d01/quiz/b", { score: 1, total: 1, a: { d01q1: 1 } }, 5));
   assert.deepEqual(g.missed(bank(7), retried.days).map((q) => q.id), ["d01q1"], "a same-day retry must not clear a miss");
+  const again = view(set(set({}, "d07/quiz/a", wrong, 0), "d07/quiz/b", { score: 1, total: 1, a: { d01q1: 1 } }, 5));
+  assert.deepEqual(g.missed(bank(14), again.days).map((q) => q.id), ["d01q1", "d08q1"], "nor may a retry on a review day");
   const back = g.comeback("d14", bank(14), v.days);
   assert.equal(back[0].id, "d01q1"); assert.equal(new Set(back.map((q) => q.id)).size, back.length);
   assert(back.filter((q) => q.day <= 7).length >= 6); assert.equal(g.comeback("d07", bank(7), {}).length, 0);

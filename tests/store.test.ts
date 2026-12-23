@@ -82,3 +82,27 @@ test("damaged settings don't stop the record from opening", async () => {
   (await open()).save("d01/note", "here"); disk.set("search-expert-roadmap:github", "{x"); disk.set("search-expert-roadmap:base", "{x");
   const s = await open(); assert.equal(note(s), "here"); await s.connect(cfg); assert.equal(s.current().status.kind, "synced"); s.disconnect();
 });
+
+test("a value the record can't hold is refused, not saved", async () => {
+  const s = await open(); s.save("start", "2026-12-23"); s.save("start", "12026-12-23");
+  assert.equal(s.current().view.start, "2026-12-23"); assert.equal((await open()).current().view.start, "2026-12-23");
+});
+
+test("restoring a backup brings back a note that was emptied", async () => {
+  const s = await open(); s.save("d01/note", "worth keeping"); const backup = disk.get(KEY)!;
+  s.save("d01/note", ""); s.restore(backup); assert.equal(note(s), "worth keeping");
+});
+
+test("a damaged record is still mentioned after GitHub answers", async () => {
+  const s = await open(); s.save("d01/note", "safe"); await s.connect(cfg); s.disconnect();
+  disk.set(KEY, "{oops"); const t = await open(); await t.connect(cfg);
+  assert.match(t.current().status.text, /damaged/); t.disconnect();
+});
+
+test("a damaged record is never written over when it can't be set aside", async () => {
+  disk.set(KEY, "{oops"); full = true; const s = await open(); full = false;
+  const set = localStorage.setItem;
+  localStorage.setItem = (k, v) => { if (k.includes("unreadable")) throw new Error("full"); set(k, v); };
+  s.save("d01/note", "new"); localStorage.setItem = set;
+  assert.equal(disk.get(KEY), "{oops"); assert.equal(s.current().status.kind, "unsaved"); assert.equal(note(s), "new");
+});
