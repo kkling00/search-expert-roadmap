@@ -47,7 +47,7 @@ export const DIAGRAMS: Record<string, string> = {
   ladder: steps([["Official documentation", "The platform says it about itself"], ["Controlled test", "One change, with a comparison group"], ["Large study", "Shows patterns, not causes"], ["Case study", "One site, often picked because it worked"], ["Opinion", "May be right, but nobody checked"]],
     "Evidence ladder, strongest at the top. Say which step a claim stands on."),
 
-  baseline: flow([["Measure", "Write it down with the date"], ["Work", "Change something"], ["Measure again", "Same steps, same tools"], ["Compare", "Now you have proof", 1]], "Skip the first box and the last one can never happen."),
+  baseline: flow([["Measure", "Write it down with the date"], ["Work", "Change something"], ["Measure again", "Same steps, same tools"], ["Compare", "Now you have proof", 1]], "Skip the first step and the last one can never happen."),
 
   bots: cards([["Search bot", "Builds the index that answers use. Block it and you vanish from that product."], ["Training bot", "Collects text to teach models. Blocking it is the owner's choice."], ["User bot", "Fetches one page because a person asked. It may ignore robots.txt."]], "Ask \"which job?\" before you block anything."),
 
@@ -87,11 +87,11 @@ export const DIAGRAMS: Record<string, string> = {
 
   infogain: fig(svg(220, "What everyone already says, and the part only you can add",
     `<circle class="bx" cx="155" cy="105" r="92"/><circle class="hlc" cx="268" cy="105" r="72"/>` +
-    txt(118, 85, "What the top", "") + txt(118, 103, "five results", "") + txt(118, 121, "already say", "") + txt(283, 90, "Your tests,", "hlt") + txt(283, 108, "photos, prices", "hlt") + txt(283, 126, "and mistakes", "hlt") + txt(200, 214, "Only the green part gives anyone a reason to choose you", "s")),
+    txt(118, 85, "What the top", "") + txt(118, 103, "five results", "") + txt(118, 121, "already say", "") + txt(283, 90, "Your tests,", "hlt") + txt(283, 108, "photos, prices", "hlt") + txt(283, 126, "and mistakes", "hlt") + txt(200, 214, "Only the filled part gives anyone a reason to choose you", "s")),
     "Information gain is the part of your page that didn't exist before you wrote it."),
 
   citedfactors: bars([["Has a clear answer: cited", 54, "54%"], ["Has a clear answer: skipped", 22, "22%", 1], ["Dated in last 12 months: cited", 64, "64%"], ["Dated in last 12 months: skipped", 50, "50%", 1], ["Section opens with answer: cited", 75, "75%"], ["Section opens with answer: skipped", 75, "75%", 1]], 100,
-    "Pages ChatGPT cited (green) against pages it found but skipped (grey). Source: [[ahcited]]"),
+    "Pages ChatGPT cited against pages it found but skipped (grey). Source: [[ahcited]]"),
 
   answerpage: steps([["The question as the title", "In the words your buyer uses"], ["The short answer", "One or two sentences that stand alone"], ["The proof", "Numbers, screenshots, a table"], ["Limits and exceptions", "When the answer is different"], ["Who wrote it, and when", "Name, experience, honest date"], ["What to do next", "One clear step"]],
     "A layout for people in a hurry. It happens to suit machines as well."),
@@ -113,7 +113,7 @@ export const DIAGRAMS: Record<string, string> = {
 
   gates: flow([["Asked", "A person asks a question"], ["Searched", "Only some questions trigger this"], ["Gate 1: found", "Your page is in the results"], ["Gate 2: chosen", "Your page answers it well"], ["Cited", "Your link is shown", 1]], "Work out which gate you fail at. Failing gate 1 is an access or ranking problem. Failing gate 2 is a content problem."),
 
-  overlap: bars([["July 2025", 76, "about 76%"], ["2026 update", 37.9, "37.9%"]], 100, "Share of AI Overview citations that also ranked in Google's top 10 for the same query. Ahrefs changed its method between the two, so read it as a direction. Source: [[ahtop10]]"),
+  overlap: bars([["July 2025", 76, "~76%"], ["2026 update", 37.9, "37.9%"]], 100, "Share of AI Overview citations that also ranked in Google's top 10 for the same query. Ahrefs changed its method between the two, so read it as a direction. Source: [[ahtop10]]"),
 
   local: cards([["Relevance", "Does the profile match the search?"], ["Distance", "How near is the searcher?"], ["Prominence", "How well known and well reviewed?"]], "Google's three local factors. You control the first, not the second, and you earn the third. Source: [[glocal]]"),
 

@@ -21,7 +21,7 @@ export function RouteMap({ stops, weeks }: { stops: Stop[]; weeks: string[] }) {
   else if (start && today) {
     const day = calendarDay(start, today), late = Math.min(day, TOTAL) - 1 - done;
     where = day < 1 ? `You start on ${nice(start)}.`
-      : `${day > TOTAL ? `You started on ${nice(start)}.` : `Today is day ${day} by the calendar.`} Next up is ${next.title}.${late > 1 ? ` You are ${late} days behind. Don't double up, just do the next one.` : ""}`;
+      : `${day > TOTAL ? `You started on ${nice(start)}.` : `Today is day ${day} by the calendar.`} Next up: ${next.title}.${late > 1 ? ` You are ${late} days behind. Don't double up, just do the next one.` : late < 0 && day <= TOTAL ? " You are up to date." : ""}`;
   }
 
   return (
